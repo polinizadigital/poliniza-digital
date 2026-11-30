@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import '../styles/botanical.css';
+import '../styles/expressive.css';
+import LivingMotion from '../components/LivingMotion.astro';
+import Arrow from '../components/Arrow.astro';
+const { title = 'Poliniza Digital — estratégia para conectar o próximo passo', description = 'Marketing, vendas e operação conectados. Conheça as soluções da Poliniza Digital e solicite uma reunião para conversar sobre o seu negócio.', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#49258a" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class:list={{ 'is-home': path === '/' }}>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Poliniza Digital — início"><img src="/assets/brand/poliniza-original.png" alt="Poliniza Agência Digital" width="860" height="357" /></a>
+      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false"><span>Menu</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
+      <nav id="navigation" aria-label="Principal">
+        <a href="/solucoes/" aria-current={path.startsWith('/solucoes') ? 'page' : undefined}>Soluções</a>
+        <a href="/metodo/" aria-current={path.startsWith('/metodo') ? 'page' : undefined}>Método Poliniza</a>
+        <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Insights</a>
+        <a class="button button-small" href="/contato/" aria-current={path.startsWith('/contato') ? 'page' : undefined}>Marcar uma reunião <Arrow /></a>
+      </nav>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-top"><a class="brand brand-light" href="/" aria-label="Poliniza Digital — início"><img src="/assets/brand/poliniza-original.png" alt="Poliniza Agência Digital" width="860" height="357" loading="lazy" /></a><p>Boas conexões abrem<br />novas possibilidades.</p><a class="text-link" href="/contato/">Vamos conversar <Arrow /></a></div>
+      <div class="wrap footer-links"><div><a href="/solucoes/">Soluções</a><a href="/blog/">Poliniza Insights</a><a href="mailto:contato@polinizadigital.com.br">contato@polinizadigital.com.br</a></div><div><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a></div></div>
+      <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Poliniza Digital</span><span>Estratégia antes da execução. Conexão antes da escala.</span></div>
+    </footer>
+    <LivingMotion />
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#navigation');
+      const closeMenu = () => { button?.setAttribute('aria-expanded', 'false'); nav?.classList.remove('is-open'); };
+      button?.addEventListener('click', () => { const open = button.getAttribute('aria-expanded') !== 'true'; button.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('is-open', open); });
+      nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') { closeMenu(); button.focus(); } });
+      document.addEventListener('click', event => { if (event.target instanceof Node && !nav?.contains(event.target) && !button?.contains(event.target)) closeMenu(); });
+      matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+    </script>
+  </body>
+</html>

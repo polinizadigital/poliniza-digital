@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import MeetingInvite from '../components/MeetingInvite.astro';
+import PostCard from '../components/PostCard.astro';
+import { solutions, workingSteps } from '../data/solutions';
+import { getPosts } from '../lib/posts';
+const posts = (await getPosts()).slice(0, 3);
+---
+<Base>
+  <section class="hero wrap cinematic-hero">
+    <figure class="hero-botanical"><img src="/assets/nature/hero-bee.webp" alt="Abelha recolhendo pólen entre flores brancas" width="1200" height="1200" fetchpriority="high" /></figure>
+    <div class="pollen-atmosphere" aria-hidden="true">{Array.from({length: 14}, (_, i) => <i style={`left:${35 + (i * 17 % 62)}%;top:${12 + (i * 19 % 73)}%;animation-delay:-${i * 1.3}s;animation-duration:${10 + i % 5}s`} />)}</div>
+    <h1><span class="hero-line">Boas conexões.</span><br /><span class="hero-line">Novos caminhos.</span></h1>
+    <p>Estratégia para aproximar marketing, vendas e operação — e dar mais clareza às decisões do seu negócio.</p>
+    <div class="hero-actions"><a class="button" href="/contato/">Vamos conversar <Arrow /></a><a class="text-link" href="#solucoes">Conheça as soluções <Arrow direction="down" /></a></div>
+    <div class="hero-foot"><span>Crescimento começa com direção.</span><span>Marketing · Vendas · Operação</span></div>
+  </section>
+
+  <section class="pain-section" id="solucoes">
+    <div class="wrap"><div class="section-intro"><h2>O que está travando<br />o seu próximo passo?</h2><p>Às vezes falta direção. Às vezes, processo. Nem sempre a resposta é fazer mais.</p></div>
+    <div class="pain-explorer">
+      <div class="pain-options" aria-label="Escolha a dificuldade que se aproxima do seu cenário">{solutions.map((s, i) => <button class:list={['pain-option', { 'is-active': i === 0 }]} data-pain={s.id} aria-pressed={i === 0} aria-controls="pain-detail"><span>{s.pain}</span><Arrow /></button>)}</div>
+      <div class="pain-detail" id="pain-detail" aria-live="polite" aria-atomic="true"><figure class="pain-photo"><img id="pain-photo" src="/assets/nature/seeds.webp" alt="Uma muda entre sementes na terra" width="1200" height="675" loading="lazy" /></figure><h3 id="pain-title">{solutions[0].title}</h3><p id="pain-description">{solutions[0].approach}</p><ul class="pain-areas" aria-label="Áreas envolvidas"><li data-area="marketing" class="is-relevant">Marketing</li><li data-area="vendas">Vendas</li><li data-area="operacao">Operação</li></ul><a class="text-link" id="pain-link" href="/solucoes/#direcao">Entenda como podemos ajudar <Arrow /></a></div>
+    </div><noscript><p>Conheça todas as possibilidades na <a href="/solucoes/">página de soluções</a>.</p></noscript></div>
+  </section>
+
+  <section class="manifesto wrap" id="sobre"><div class="manifesto-title"><h2>Áreas diferentes.<br /><span>Uma direção<br />em comum.</span></h2><figure class="manifesto-photo"><img src="/assets/nature/flowers.webp" alt="Abelhas polinizam juntas um ramo de flores" width="1200" height="614" loading="lazy" /></figure></div><div class="manifesto-copy"><p class="lead">O marketing não termina quando o contato chega. A venda não acontece isolada da operação.</p><p>A Poliniza Digital é uma consultoria estratégica que aproxima essas partes. Olhamos para o contexto da empresa para discutir o que precisa de direção, organização e acompanhamento.</p><p>A solução pode reunir estratégia, processos, tecnologia e capacitação. A combinação depende do que o negócio precisa.</p><a class="text-link" href="/solucoes/">Explore as possibilidades <Arrow /></a></div></section>
+
+  <section class="process-section" id="como-trabalhamos"><div class="wrap"><div class="section-intro"><h2>Um método para cultivar<br />o que faz sentido crescer.</h2><p>Entender o terreno, definir a direção e cuidar da aplicação. Na prática, isso significa trabalhar em quatro etapas.</p></div><div class="method-preview"><figure><img src="/assets/nature/seeds.webp" alt="Uma muda enraizada na terra, com sementes próximas" width="1200" height="675" loading="lazy" /></figure><div class="process-list method-steps">{workingSteps.map((step, i) => <article><span class="process-number" aria-hidden="true">{i + 1}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></div><a class="text-link method-more" href="/metodo/">Conheça o Método Poliniza <Arrow /></a></div></section>
+
+  <section class="insights-section wrap"><div class="section-intro"><h2>Ideias que ajudam<br />a enxergar o próximo passo.</h2><a class="text-link" href="/blog/">Explore o Poliniza Insights <Arrow /></a></div>{posts.length ? <div class="post-grid">{posts.map((post, index) => <PostCard post={post} index={index} />)}</div> : <div class="editorial-empty"><p>Estamos preparando os primeiros artigos sobre estratégia, vendas e automação.</p><a class="text-link" href="/blog/">Conheça o espaço <Arrow /></a></div>}</section>
+  <MeetingInvite />
+</Base>
+<script>
+  import { solutions } from '../data/solutions';
+  document.querySelectorAll<HTMLButtonElement>('[data-pain]').forEach(button => {
+    button.addEventListener('click', event => {
+      const solution = solutions.find(s => s.id === button.dataset.pain);
+      if (!solution) return;
+      const photos: Record<string, [string, string]> = { direcao: ['seeds', 'Uma muda entre sementes na terra'], vendas: ['hero-bee', 'Abelha recolhendo pólen nas flores'], operacao: ['pollen', 'Sementes organizadas no centro de um girassol'], equipe: ['flowers', 'Abelhas em um ramo de flores'] };
+      const photo = document.querySelector<HTMLImageElement>('#pain-photo');
+      if (photo) { photo.src = `/assets/nature/${photos[solution.id][0]}.webp`; photo.alt = photos[solution.id][1]; }
+      document.querySelectorAll('[data-pain]').forEach(item => { const active = item === button; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
+      for (const [id, value] of [['pain-title', solution.title], ['pain-description', solution.approach]]) { const el = document.getElementById(id); if (el) el.textContent = value; }
+      const areas: Record<string, string[]> = { direcao: ['marketing'], vendas: ['marketing', 'vendas'], operacao: ['operacao', 'vendas'], equipe: ['marketing', 'vendas', 'operacao'] };
+      document.querySelectorAll<HTMLElement>('[data-area]').forEach(item => item.classList.toggle('is-relevant', areas[solution.id].includes(item.dataset.area || '')));
+      const link = document.querySelector<HTMLAnchorElement>('#pain-link'); if (link) link.href = `/solucoes/#${solution.id}`;
+      const panel = document.getElementById('pain-detail');
+      panel?.getAnimations().forEach(animation => animation.cancel());
+      if (event.detail > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('motion-paused')) panel?.animate([{ opacity: 0.65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+    });
+  });
+</script>

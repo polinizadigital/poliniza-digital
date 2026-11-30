@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import MeetingInvite from '../../components/MeetingInvite.astro';
+import { getPosts, editorialPreview } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Poliniza Insights — estratégia, vendas e automação" description="Reflexões práticas para conectar marketing, vendas e operação. Explore os artigos do Poliniza Insights." noindex={editorialPreview}>
+  <section class="blog-hero wrap"><h1>Poliniza <span>Insights.</span></h1><p>Uma pausa para olhar o negócio com mais clareza. Ideias sobre estratégia, vendas e tecnologia para levar à prática.</p></section>
+  <section class="blog-content wrap" aria-label="Artigos"><div class="blog-toolbar"><div class="blog-filters" aria-label="Filtrar por tema">{['Todos', 'Estratégia', 'Vendas', 'Automação'].map((category, index) => <button class="filter-button" data-filter={category} aria-pressed={index === 0}>{category}</button>)}</div><label class="search-label" for="blog-search">Buscar<input type="search" id="blog-search" placeholder="Qual assunto procura?" autocomplete="off" /></label></div><p class="results-count" id="results-count" aria-live="polite">{posts.length} {posts.length === 1 ? 'artigo disponível' : 'artigos disponíveis'}{editorialPreview ? ' para revisão' : ''}</p>{posts.length ? <div class="post-grid" id="posts-grid">{posts.map((post, index) => <PostCard post={post} index={index} />)}</div> : <div class="editorial-empty"><h2>Os primeiros artigos estão a caminho.</h2><p>Este espaço vai reunir conteúdos sobre decisões de marketing, organização comercial e processos. Enquanto isso, conheça como a Poliniza trabalha.</p><a class="button" href="/solucoes/">Conhecer as soluções</a></div>}<div class="no-results" id="no-results" hidden><p>Nenhum artigo encontrado. Tente outro termo ou explore todos os temas.</p><button class="button" id="clear-filters">Limpar busca e filtros</button></div></section><MeetingInvite />
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#blog-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('.post-card')];
+  const count = document.querySelector('#results-count');
+  let category = 'Todos';
+  const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function filter() { const term = normalize(input?.value.trim() || ''); let visible = 0; cards.forEach(card => { const match = (category === 'Todos' || card.dataset.category === category) && normalize(card.dataset.search || '').includes(term); card.hidden = !match; if (match) visible++; }); if (count) count.textContent = `${visible} ${visible === 1 ? 'artigo encontrado' : 'artigos encontrados'}`; const empty = document.querySelector<HTMLElement>('#no-results'); if (empty) empty.hidden = visible > 0 || cards.length === 0; }
+  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button => button.addEventListener('click', () => { category = button.dataset.filter || 'Todos'; document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); filter(); }));
+  input?.addEventListener('input', filter);
+  document.querySelector('#clear-filters')?.addEventListener('click', () => { category = 'Todos'; if (input) input.value = ''; document.querySelectorAll<HTMLElement>('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === 'Todos'))); filter(); input?.focus(); });
+</script>

@@ -1,0 +1,11 @@
+---
+import Arrow from './Arrow.astro';
+const { post } = Astro.props;
+const covers: Record<string, string> = { 'Estratégia': 'seeds', 'Vendas': 'flowers', 'Automação': 'pollen' };
+---
+<article class="post-card" data-category={post.data.category} data-search={`${post.data.title} ${post.data.description} ${post.data.category}`}>
+  <a class="post-art" href={`/blog/${post.id}/`} tabindex="-1" aria-hidden="true"><img src={`/assets/nature/${covers[post.data.category] || 'seeds'}.webp`} alt="" width="1200" height="675" loading="lazy" /></a>
+  <div class="post-meta"><span>{post.data.category}</span><span>{post.data.readingMinutes} min de leitura</span></div>
+  {post.data.draft && <p class="draft-label">Rascunho editorial · em revisão</p>}
+  <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><a class="text-link" href={`/blog/${post.id}/`}>Ler artigo <Arrow /></a>
+</article>

@@ -1,0 +1,59 @@
+<div class="reading-progress" aria-hidden="true"></div>
+<button class="motion-control" hidden aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg><span>Pausar movimento</span></button>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.body.classList.add('motion-ready');
+  const control = document.querySelector<HTMLButtonElement>('.motion-control');
+  const progress = document.querySelector<HTMLElement>('.reading-progress');
+  const ease = getComputedStyle(document.documentElement).getPropertyValue('--ease').trim();
+  let paused = false;
+  let frame = 0;
+  let heroVisible = true;
+  const photos = [...document.querySelectorAll<HTMLElement>('.manifesto-photo, .method-preview figure, .method-hero figure, .contact-botanical')];
+  const steps = [...document.querySelectorAll<HTMLElement>('.method-steps article')];
+  const paint = () => {
+    frame = 0;
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    if (progress) progress.style.transform = `scaleX(${distance > 0 ? scrollY / distance : 0})`;
+    if (reduce.matches || paused) return;
+    photos.forEach(figure => {
+      const rect = figure.getBoundingClientRect();
+      if (rect.top > innerHeight || rect.bottom < 0) return;
+      const image = figure.querySelector('img');
+      if (!image) return;
+      const p = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
+      image.style.transform = `translateY(${(p - .5) * 8}%) scale(1.1)`;
+    });
+    const closest = steps.reduce<HTMLElement | null>((best, step) => !best || Math.abs(step.getBoundingClientRect().top - innerHeight * .45) < Math.abs(best.getBoundingClientRect().top - innerHeight * .45) ? step : best, null);
+    steps.forEach(step => step.classList.toggle('is-reading', step === closest));
+  };
+  const schedule = () => { if (!frame && !document.hidden) frame = requestAnimationFrame(paint); };
+  const apply = () => {
+    document.body.classList.toggle('motion-paused', paused || document.hidden);
+    const heroImage = document.querySelector<HTMLImageElement>('.cinematic-hero .hero-botanical img');
+    if (heroImage) heroImage.style.animationPlayState = heroVisible && !paused && !document.hidden ? 'running' : 'paused';
+    document.querySelectorAll<HTMLElement>('.pollen-atmosphere i').forEach(particle => { particle.style.animationPlayState = heroVisible && !paused && !document.hidden ? 'running' : 'paused'; });
+    if (control) { control.hidden = reduce.matches || !document.querySelector('.cinematic-hero'); control.setAttribute('aria-pressed', String(paused)); const label = control.querySelector('span'); if (label) label.textContent = paused ? 'Ativar movimento' : 'Pausar movimento'; }
+    if (paused || reduce.matches) { document.getAnimations().filter(a => !(a instanceof CSSAnimation) && a.effect instanceof KeyframeEffect && a.effect.target instanceof Element && !a.effect.target.closest('.motion-control')).forEach(a => a.cancel()); photos.forEach(photo => photo.querySelector('img')?.style.removeProperty('transform')); }
+    schedule();
+  };
+  control?.addEventListener('click', () => { paused = !paused; apply(); });
+  reduce.addEventListener('change', apply);
+  addEventListener('scroll', schedule, { passive: true }); addEventListener('resize', schedule);
+  document.addEventListener('visibilitychange', apply);
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const element = entry.target;
+    if (!reduce.matches && !paused) element.animate(
+      element.matches('figure') ? [{ clipPath: 'inset(0 0 18% 0 round 14px)', opacity: .5 }, { clipPath: 'inset(0 0 0% 0 round 14px)', opacity: 1 }] : [{ opacity: .35, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 600, easing: ease }
+    );
+    observer.unobserve(element);
+  }), { threshold: .12 });
+  document.querySelectorAll('.hero-line, .manifesto-photo, .method-hero figure, .contact-botanical, .section-intro h2, .method-stage-heading').forEach(element => observer.observe(element));
+  document.querySelectorAll('.hero-line').forEach((line, index) => { observer.unobserve(line); if (!reduce.matches) line.animate([{ opacity: 0, transform: 'translateY(35px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 800, delay: index * 80, fill: 'backwards', easing: ease }); });
+  // Decorative photography runs only while the hero is on screen.
+  const hero = document.querySelector('.cinematic-hero');
+  if (hero) new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; apply(); }).observe(hero);
+  apply(); paint();
+</script>

@@ -1,0 +1,48 @@
+---
+title: 'Seu marketing atrai. Mas o que acontece depois?'
+description: 'Um roteiro para olhar a passagem entre o primeiro contato e a conversa comercial, sem começar pela troca de ferramenta.'
+category: 'Estratégia'
+author: 'Equipe Poliniza'
+date: 2026-11-29
+draft: true
+readingMinutes: 4
+---
+
+Atrair mais pessoas pode ser uma prioridade. Antes de ampliar o investimento, vale observar o que acontece com quem já chega: quem recebe o contato, como entende a necessidade e de que maneira combina o próximo passo.
+
+Essa observação ajuda a separar dois problemas diferentes: falta de oportunidades e dificuldade para acompanhar as oportunidades existentes. Eles podem coexistir, mas pedem decisões distintas.
+
+## Comece por uma conversa real
+
+Escolha alguns contatos recentes e reconstrua o caminho de cada um. De onde vieram? O que procuravam? Quem respondeu? Qual foi o encaminhamento? Existe algum compromisso que ficou sem retorno?
+
+O objetivo não é encontrar um culpado. É enxergar como o trabalho acontece quando sai do planejamento e chega à rotina.
+
+Se a história depende apenas da memória de uma pessoa, registre o que ainda for possível e trate as lacunas como informações que o processo precisa passar a produzir.
+
+## Combine o que significa avançar
+
+“Contato recebido”, “conversa iniciada” e “proposta enviada” representam situações diferentes. Quando cada pessoa usa um significado, fica difícil discutir o que melhorar.
+
+Defina poucos estágios, com critérios que a equipe consiga reconhecer. Uma proposta só deve aparecer como enviada quando houver envio real. Uma reunião solicitada ainda não é uma reunião confirmada.
+
+Para cada oportunidade, procure manter três informações: a situação atual, a pessoa responsável e o próximo passo combinado. A ferramenta pode variar; a clareza dessas informações precisa permanecer.
+
+## Olhe a passagem entre as áreas
+
+Marketing precisa entender quais conversas fazem sentido para a empresa. Vendas precisa saber qual mensagem trouxe a pessoa e qual expectativa foi criada. Operação precisa participar quando a promessa comercial depende da capacidade de atendimento.
+
+Uma conversa periódica entre essas áreas pode começar com perguntas simples:
+
+- Que dúvidas aparecem antes da primeira reunião?
+- Que informações faltam para dar continuidade ao atendimento?
+- Há alguma expectativa criada pela comunicação que precisa ser ajustada?
+- Quais motivos de não avanço conseguimos registrar com segurança?
+
+## Escolha uma melhoria observável
+
+Em vez de mudar tudo ao mesmo tempo, selecione um problema concreto. Pode ser definir quem recebe os contatos de um canal ou registrar o próximo retorno antes de encerrar a conversa.
+
+Combine como observar a mudança e quando revisá-la. O resultado dessa revisão orienta o próximo ajuste. Nenhum processo elimina toda incerteza; um processo claro permite conversar sobre ela com mais informação.
+
+Se você quer entender onde essa passagem perde clareza no seu negócio, uma reunião com a Poliniza pode ser o ponto de partida para olhar o cenário e discutir possibilidades de trabalho.
