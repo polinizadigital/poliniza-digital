@@ -1,0 +1,9 @@
+---
+const { enabled } = Astro.props;
+---
+<h2>Cookies, anúncios e serviços externos</h2>
+{enabled ? <>
+  <p>A versão comercial do site inclui o código do Google AdSense. O Google e seus parceiros podem usar cookies para veicular anúncios com base em visitas anteriores a este site ou a outros sites. A exibição e a personalização dependem das configurações da conta, das escolhas do visitante e dos requisitos aplicáveis.</p>
+  <p>Você pode revisar ou desativar a publicidade personalizada nas <a href="https://www.google.com/settings/ads">Configurações de anúncios do Google</a>. Para saber mais sobre o uso de dados, consulte <a href="https://policies.google.com/technologies/ads?hl=pt-BR">como o Google utiliza tecnologias de publicidade</a>. Também é possível consultar as opções de publicidade de terceiros em <a href="https://optout.aboutads.info/">YourAdChoices</a>.</p>
+</> : <p>Esta prévia não carrega o Google AdSense nem ferramentas de analytics ou cookies de rastreamento por iniciativa do site.</p>}
+<p>As fontes e imagens são servidas pelo próprio projeto. O provedor de hospedagem pode registrar informações técnicas das requisições. Links para WhatsApp e email levam a serviços externos, sujeitos às práticas dos respectivos provedores.</p>

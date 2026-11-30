@@ -4,6 +4,7 @@ import '../styles/botanical.css';
 import '../styles/expressive.css';
 import LivingMotion from '../components/LivingMotion.astro';
 import Arrow from '../components/Arrow.astro';
+import { adsenseClient, adsenseEnabled } from '../lib/adsense';
 const { title = 'Poliniza Digital — estratégia para conectar o próximo passo', description = 'Marketing, vendas e operação conectados. Conheça as soluções da Poliniza Digital e solicite uma reunião para conversar sobre o seu negócio.', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -27,6 +28,7 @@ const approvalPreview = import.meta.env.EDITORIAL_PREVIEW === 'true';
     <meta property="og:image" content={new URL('/social.png', Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {adsenseEnabled(Astro.site, noindex) && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
   </head>
   <body class:list={{ 'is-home': path === '/' }}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

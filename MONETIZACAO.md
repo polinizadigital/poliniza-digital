@@ -21,9 +21,13 @@ O nome editorial usado na primeira versão é **Poliniza Insights** e a URL é `
 
 Uma data futura não instala um agendador. O conteúdo só muda no servidor depois de novo build e upload. Automação via GitHub Actions/Hostinger ou CMS é uma etapa separada, dependente do repositório e da hospedagem reais.
 
-## AdSense: preparação, não ativação
+## AdSense: código fornecido pelo proprietário
 
-Esta versão não carrega scripts do Google e não exibe espaços vazios simulando anúncios. Não possui publisher ID, unidades de anúncio ou ads.txt fictícios.
+O proprietário forneceu o identificador `ca-pub-2670656710621766` em 29/11/2026. O layout compartilhado inclui o script assíncrono do AdSense no `<head>` das páginas comerciais indexáveis, uma única vez por página, no build de produção para `polinizadigital.com.br` ou `www.polinizadigital.com.br`. Desenvolvimento, páginas não indexáveis e a prévia editorial não carregam esse script.
+
+O arquivo `public/ads.txt` usa o mesmo publisher e o formato oficial do Google. A política de privacidade acompanha a presença ou ausência do AdSense na versão gerada. Não foram criados blocos de anúncios nem alteradas as configurações da conta Google; o código permite o funcionamento de Auto ads conforme a configuração e a aprovação reais.
+
+O código e ads.txt estão preparados para a publicação definitiva na Hostinger. A prévia privada em `chatgpt.site` não comprova a verificação do domínio comercial pelo Google. Incluir o snippet não confirma aprovação, exibição de anúncios ou receita.
 
 Antes da ativação:
 
