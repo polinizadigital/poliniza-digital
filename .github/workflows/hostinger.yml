@@ -45,10 +45,9 @@ jobs:
           python3 scripts/check-static.py
           python3 scripts/check-adsense.py
       - name: Atualizar branch de hospedagem
-        if: vars.HOSTINGER_AUTO_PUBLISH == 'true'
+        if: vars.HOSTINGER_AUTO_PUBLISH != 'false'
         run: python3 scripts/publish-static.py --push
       - name: Mostrar próxima etapa
-        if: vars.HOSTINGER_AUTO_PUBLISH != 'true'
+        if: vars.HOSTINGER_AUTO_PUBLISH == 'false'
         run: |
-          echo 'Build conferido. Publicação automática ainda desativada.' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Concluir sincronização das páginas legais e conexão da Hostinger antes de ativar HOSTINGER_AUTO_PUBLISH=true.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Build conferido. Envio para production pausado por HOSTINGER_AUTO_PUBLISH=false.' >> "$GITHUB_STEP_SUMMARY"

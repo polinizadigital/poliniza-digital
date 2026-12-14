@@ -7,8 +7,8 @@ O editor escolhido é o Pages CMS: https://app.pagescms.org . O plano gratuito i
 1. Entrar no Pages CMS com a conta GitHub `polinizadigital`.
 2. Instalar a integração somente no repositório `poliniza-digital` e abrir a branch **main**.
 3. Abrir **Artigos do blog**. Os três textos atuais devem aparecer. A configuração está em `.pages.yml`.
-4. Conferir que as páginas legais do repositório estão sincronizadas com a versão pública aprovada. O envio desses dados ao GitHub público depende de autorização específica do proprietário; não ativar a publicação com uma versão antiga da política.
-5. No GitHub, em Settings → Secrets and variables → Actions → Variables, criar a variável de repositório `HOSTINGER_AUTO_PUBLISH` com valor `true`. É uma configuração pública, não uma senha. O fluxo não publica a branch de hospedagem enquanto a variável estiver ausente ou diferente de `true`.
+4. As páginas legais do repositório foram sincronizadas após autorização específica do proprietário em 14/12/2026. O publicador bloqueia uma política que ainda contenha campos pendentes.
+5. O fluxo gera a branch production automaticamente após as verificações. Para pausar esse envio, criar a variável de repositório `HOSTINGER_AUTO_PUBLISH` com valor `false`, em Settings → Secrets and variables → Actions → Variables. É uma configuração pública, não uma senha. A branch production não atualiza a Hostinger até que a conexão do passo 7 seja concluída.
 6. Abrir Actions → Preparar site para Hostinger → Run workflow, na branch main. Aguardar a conclusão. O fluxo gera e confere o site e atualiza **production**, que contém somente os arquivos compilados.
 7. Fazer backup do site atual na Hostinger. No painel do domínio, abrir Avançado → Git e conectar a conta GitHub. Selecionar `polinizadigital/poliniza-digital`, branch **production**, raiz do repositório como origem. O destino deve ser o diretório público do domínio. Conferir as opções e eventual aviso de substituição antes de confirmar.
 8. Nunca conectar a branch main diretamente à pasta pública: ela contém fontes Astro, não o site compilado. Se o painel exigir que o destino esteja vazio, preservar um backup fora de public_html e concluir com orientação; não apagar arquivos sem esse backup.
@@ -35,7 +35,7 @@ Editar o título de um artigo existente preserva sua URL: renomear arquivos pelo
 - Falha no GitHub Actions: o build não é publicado. Corrigir o campo apontado no log e salvar novamente. O site no ar continua na última versão implantada.
 - GitHub verde, Hostinger desatualizada: conferir a implantação da branch production no painel e limpar o cache da CDN.
 - Arquivo de imagem ausente: reenviar a imagem pelo painel e selecionar o caminho correto.
-- Desativar a variável HOSTINGER_AUTO_PUBLISH pausa o envio para production. Também é possível pausar a implantação automática na Hostinger.
+- Definir a variável HOSTINGER_AUTO_PUBLISH como false pausa o envio para production. Também é possível pausar a implantação automática na Hostinger.
 
 ## Referências
 
