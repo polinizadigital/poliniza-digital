@@ -48,4 +48,4 @@ Referências oficiais consultadas em 29/11/2026:
 
 ## Pauta inicial a continuar
 
-Além dos três rascunhos disponíveis: indicadores para a reunião de marketing/vendas; revisão de landing pages; dúvidas de clientes como pauta; registro da origem dos contatos; preparação do funil antes de ampliar mídia. São sugestões, sem agendamento ativo.
+Além dos três artigos iniciais revisados em 14/12/2026: indicadores para a reunião de marketing/vendas; revisão de landing pages; dúvidas de clientes como pauta; registro da origem dos contatos; preparação do funil antes de ampliar mídia. São sugestões, sem agendamento ativo. O proprietário confirmou a verificação de propriedade no AdSense; isso não confirma aprovação para anúncios. O novo pacote de conteúdo e privacidade ainda precisa ser enviado à Hostinger.

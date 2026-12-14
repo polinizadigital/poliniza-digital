@@ -1,12 +1,12 @@
 # GitHub e Hostinger
 
-Nenhum repositório remoto foi criado e nenhuma hospedagem ou DNS foi alterado. O usuário fará a publicação em sua conta.
+Repositório: https://github.com/polinizadigital/poliniza-digital. Domínio publicado na Hostinger e confirmado pelo proprietário em 14/12/2026. O GitHub não atualiza a hospedagem automaticamente. O pacote `poliniza-hostinger-blog-2026-12-14.zip` inclui os três artigos revisados e as páginas legais atualizadas; seu envio à Hostinger é necessário para essas mudanças aparecerem no domínio.
 
 ## GitHub
 
 O arquivo `output/poliniza-digital/poliniza-github.zip`, na raiz do workspace Codex, contém a pasta fonte `poliniza-digital`. Descompacte e envie o **conteúdo dessa pasta** para o repositório escolhido. Não enviar `node_modules`, arquivos `.env` reais ou capturas locais.
 
-Versionar também os arquivos de produto/design e a configuração `.impeccable` selecionada no pacote; eles preservam as decisões para futuras alterações.
+Preservar os documentos de produto/design. Caches e arquivos locais de ferramentas não são necessários na hospedagem ou no repositório.
 
 ## Preparar o build
 
@@ -27,7 +27,7 @@ Para desenvolvimento com os rascunhos editoriais visíveis:
 npm run dev
 ```
 
-Não publique uma versão gerada com `EDITORIAL_PREVIEW=true`: ela serve apenas para revisar rascunhos. No pacote padrão de produção os três textos ainda não aprovados não aparecem.
+Não publique uma versão gerada com `EDITORIAL_PREVIEW=true`: ela serve apenas para revisão e impede indexação. Os três artigos iniciais foram revisados e agora aparecem no build comercial; novos rascunhos continuam excluídos.
 
 ## Upload na Hostinger
 
@@ -39,6 +39,7 @@ Não publique uma versão gerada com `EDITORIAL_PREVIEW=true`: ela serve apenas 
 6. Confira a presença do arquivo oculto `.htaccess`, das pastas `_astro`, `assets`, `blog`, `contato` e `solucoes`.
 7. Valide a URL de teste ou o domínio antes de fazer qualquer troca de DNS. Se estiver migrando do construtor, o painel pode exigir alterar a associação do domínio para a hospedagem de arquivos.
 8. Confirme HTTPS, home, soluções, formulário, privacidade, páginas não encontradas e arquivos sitemap/robots. As regras `.htaccess` e os redirecionamentos antigos precisam de verificação no servidor real; o preview Astro não os executa.
+9. Após substituir os arquivos, abra Desempenho → CDN → Limpar cache no hPanel. Em 14/12/2026, uma cópia antiga na CDN impediu a atualização da página principal até essa limpeza.
 
 O site é estático; não precisa de um processo Node ativo na Hostinger para servir os arquivos gerados. A publicação de novos artigos exige novo build/upload ou uma automação que ainda não foi configurada.
 
@@ -47,8 +48,8 @@ Referência oficial: https://docs.astro.build/en/guides/deploy/hostinger/
 ## Antes da publicação definitiva
 
 - Revisar textos, marca, nome editorial e telefone/email públicos.
-- Completar identificação jurídica e procedimentos reais nas páginas de privacidade/termos.
-- Aprovar e publicar os artigos desejados.
+- Conferir a identificação e os procedimentos informados pelo proprietário, já incluídos na privacidade e nos termos.
+- Enviar o pacote atualizado e verificar os três artigos no blog e na home.
 - Validar o fluxo real de solicitação de reunião: o formulário prepara a mensagem; a pessoa precisa enviá-la no WhatsApp e combinar o horário.
 - Configurar anúncios e medição somente em etapa própria; ver MONETIZACAO.md.
 

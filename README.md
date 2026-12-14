@@ -2,7 +2,7 @@
 
 Revisão atual: experiência fotográfica expressiva, animações e interações orientadas pelas skills Emil Kowalski. Veja `MOTION.md` para composição, implementação, acessibilidade e limites de verificação. Os artefatos antigos de impeccable são históricos.
 
-Reconstrução do site público em Astro, com saída estática para Hostinger. Páginas implementadas e prévia local disponível. Publicação remota, dados jurídicos e aprovação editorial ainda dependem do usuário; ver PUBLICACAO.md.
+Site em Astro com saída estática para Hostinger. Domínio principal publicado e confirmado pelo proprietário em 14/12/2026. A atualização desta data inclui três artigos revisados e dados da empresa nas páginas legais; requer envio do novo pacote à Hostinger. Ver PUBLICACAO.md.
 
 ## Decisões confirmadas em 29/11/2026
 
@@ -15,7 +15,7 @@ Reconstrução do site público em Astro, com saída estática para Hostinger. P
 
 - `PRODUCT.md`: produto, público, restrições e fatos confirmados.
 - `BRIEF.md`: escopo inicial e arquitetura proposta.
-- `src/content/blog/`: três textos originais em rascunho, para revisão editorial.
+- `src/content/blog/`: três artigos originais revisados e preparados para publicação em 14/12/2026.
 - `src/content.config.ts`: validação dos campos dos artigos.
 - `src/pages/`: home, Método Poliniza, soluções, contato, blog, artigos, privacidade, termos, 404, sitemap e robots.
 - `PUBLICACAO.md` e `MONETIZACAO.md`: hospedagem, rotina editorial e futuras integrações.
@@ -35,7 +35,7 @@ Requer Node compatível com a versão de Astro instalada (validado com Node 24.1
 4. Depois da revisão, alterar `draft` para `false` e gerar novo build.
 5. Publicar a versão atualizada na hospedagem. A data no artigo, por si só, não dispara publicação nem altera arquivos no servidor.
 
-Os três textos iniciais são propostas editoriais. Suas datas são de elaboração, não declarações de publicação no domínio atual. Não publicar sem revisão. O índice e as rotas finais excluem rascunhos em produção; `EDITORIAL_PREVIEW=true` permite revisão em um build separado, sem publicar esse build.
+Os três artigos iniciais foram revisados e marcados para publicação. Eles aparecem no blog e nos três destaques da home após gerar e enviar a nova versão. Para próximos textos, mantenha `draft: true` durante a revisão. O índice e as rotas finais excluem rascunhos e datas futuras em produção; `EDITORIAL_PREVIEW=true` permite revisão em um build separado, que não deve ser usado no domínio comercial.
 
 ## Hospedagem prevista
 
@@ -45,10 +45,10 @@ Referência técnica oficial: https://docs.astro.build/en/guides/deploy/hostinge
 
 ## Integrações
 
-AdSense e rastreadores não estão ativados. A integração de anúncios depende de configuração real e aprovação. Não existem IDs fictícios ou promessa de receita.
+O script AdSense com publisher real e ads.txt estão instalados. O proprietário confirmou a verificação de propriedade no painel Google em 14/12/2026. Revisão/aprovação do site, informações de pagamento e anúncios na conta ainda precisam de acompanhamento. Consentimento de publicidade e painel editorial ainda não foram implementados. Não há promessa de receita.
 
 O formulário valida os dados e prepara uma solicitação para o WhatsApp público. O usuário revisa e envia a mensagem; a reunião ainda depende de combinação de horário. Não existe backend de envio, reserva automática ou conexão com o CRM nesta versão. Nenhum segredo deve ir para o frontend ou o GitHub.
 
 ## Arquivos de design
 
-Versionar `PRODUCT.md`, o futuro `DESIGN.md`, `.impeccable/config.json`, `.impeccable/design.json` e os briefs em `.impeccable/surfaces/`. Manter perguntas, estudos visuais e capturas fora do repositório. Não ignorar `.impeccable/` inteira.
+Preservar os documentos do produto e o código de design existente. Por preferência explícita do proprietário, usar as skills de Emil Kowalski para alterações de interface; não usar Impeccable. Manter caches, estudos locais e capturas fora do repositório.
