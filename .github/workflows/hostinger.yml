@@ -1,0 +1,54 @@
+name: Preparar site para Hostinger
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'astro.config.mjs'
+      - '.pages.yml'
+      - '.github/workflows/hostinger.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: hostinger-production
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      EDITORIAL_PREVIEW: 'false'
+      SITE_URL: https://polinizadigital.com.br
+    steps:
+      - name: Baixar fontes
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Preparar Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Gerar site
+        run: npm run build
+      - name: Conferir links e anúncios
+        run: |
+          python3 scripts/check-static.py
+          python3 scripts/check-adsense.py
+      - name: Atualizar branch de hospedagem
+        if: vars.HOSTINGER_AUTO_PUBLISH == 'true'
+        run: python3 scripts/publish-static.py --push
+      - name: Mostrar próxima etapa
+        if: vars.HOSTINGER_AUTO_PUBLISH != 'true'
+        run: |
+          echo 'Build conferido. Publicação automática ainda desativada.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Concluir sincronização das páginas legais e conexão da Hostinger antes de ativar HOSTINGER_AUTO_PUBLISH=true.' >> "$GITHUB_STEP_SUMMARY"

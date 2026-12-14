@@ -45,7 +45,11 @@ Referência técnica oficial: https://docs.astro.build/en/guides/deploy/hostinge
 
 ## Integrações
 
-O script AdSense com publisher real e ads.txt estão instalados. O proprietário confirmou a verificação de propriedade no painel Google em 14/12/2026. Revisão/aprovação do site, informações de pagamento e anúncios na conta ainda precisam de acompanhamento. Consentimento de publicidade e painel editorial ainda não foram implementados. Não há promessa de receita.
+O script AdSense com publisher real e ads.txt estão instalados. Em 14/12/2026, o proprietário confirmou a propriedade, solicitou a revisão e mostrou o perfil de pagamentos completo e as configurações de anúncios prontas. Aprovação e veiculação ainda não foram confirmadas. Consentimento de publicidade ainda não foi implementado. Não há promessa de receita.
+
+## Painel editorial
+
+`.pages.yml` prepara os campos dos artigos no Pages CMS, com editor visual, rascunhos e uploads de capa. A leitura estimada é automática. O fluxo `.github/workflows/hostinger.yml` gera e confere o site; o envio dos arquivos compilados para a branch `production` depende da variável `HOSTINGER_AUTO_PUBLISH=true`. As conexões Pages CMS/GitHub e Hostinger/branch production precisam ser concluídas e testadas pelo proprietário. Não há publicação automática ativa apenas por adicionar os arquivos de configuração. Siga PAINEL-EDITORIAL.md; nunca conecte a branch main diretamente a public_html.
 
 O formulário valida os dados e prepara uma solicitação para o WhatsApp público. O usuário revisa e envia a mensagem; a reunião ainda depende de combinação de horário. Não existe backend de envio, reserva automática ou conexão com o CRM nesta versão. Nenhum segredo deve ir para o frontend ou o GitHub.
 

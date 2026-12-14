@@ -43,6 +43,8 @@ Não publique uma versão gerada com `EDITORIAL_PREVIEW=true`: ela serve apenas 
 
 O site é estático; não precisa de um processo Node ativo na Hostinger para servir os arquivos gerados. A publicação de novos artigos exige novo build/upload ou uma automação que ainda não foi configurada.
 
+A configuração do painel e do fluxo de geração está preparada em `.pages.yml` e `.github/workflows/hostinger.yml`. A ativação das conexões e da variável de publicação ainda precisa ser concluída. O guia PAINEL-EDITORIAL.md descreve a conexão da branch **production**, contendo apenas o site compilado, à integração Git da Hostinger.
+
 Referência oficial: https://docs.astro.build/en/guides/deploy/hostinger/
 
 ## Antes da publicação definitiva

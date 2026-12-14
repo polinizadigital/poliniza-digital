@@ -1,0 +1,93 @@
+media:
+  - name: imagens
+    label: Imagens dos artigos
+    input: public/uploads
+    output: /uploads
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif, gif]
+    maxsize: 2MB
+    rename: safe
+
+content:
+  - name: artigos
+    label: Artigos do blog
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    subfolders: false
+    create:
+      label: Novo artigo
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, category, date, draft]
+      sort: [date, title]
+      search: [title, description, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Resumo
+        description: Uma ou duas frases que apresentam o artigo no blog e na página principal.
+        type: text
+        required: true
+      - name: category
+        label: Tema
+        type: select
+        required: true
+        default: Estratégia
+        options:
+          values: [Estratégia, Vendas, Automação]
+      - name: author
+        label: Autoria
+        type: string
+        required: true
+        default: Equipe Poliniza
+      - name: date
+        label: Data de publicação
+        description: Use hoje ou uma data passada. Data futura só entra no site após uma nova geração nessa data.
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: draft
+        label: Manter como rascunho
+        description: Ativado significa que o texto fica fora do site. Desative depois da revisão para publicar.
+        type: boolean
+        default: true
+      - name: cover
+        label: Imagem de capa
+        description: Opcional. Sem imagem, usamos a fotografia botânica do tema. Prefira uma imagem horizontal em WebP ou JPG, de até 2 MB.
+        type: image
+        options:
+          media: imagens
+          extensions: [jpg, jpeg, png, webp, avif, gif]
+          maxsize: 2MB
+      - name: coverAlt
+        label: Descrição da imagem de capa
+        description: Obrigatória quando houver capa. Descreva o que aparece na imagem, para pessoas que usam leitor de tela.
+        type: string
+      - name: body
+        label: Texto do artigo
+        type: rich-text
+        required: true
+        options:
+          format: markdown
+          media: imagens
+          extensions: [jpg, jpeg, png, webp, avif, gif]
+          maxsize: 2MB
+
+actions:
+  - name: gerar-site
+    label: Regerar site
+    workflow: hostinger.yml
+
+settings:
+  content:
+    merge: true
