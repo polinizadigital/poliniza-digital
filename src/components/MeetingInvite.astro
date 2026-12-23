@@ -1,4 +1,5 @@
 ---
 import Arrow from './Arrow.astro';
+import { commercialWhatsApp } from '../lib/commercial';
 ---
-<section class="meeting-invite wrap"><div><h2>O próximo passo começa<br />com uma boa conversa.</h2><p>Conte o que está acontecendo no seu negócio. Vamos entender o cenário e conversar sobre como podemos ajudar.</p></div><a class="button" href="/contato/">Solicitar uma reunião <Arrow /></a></section>
+<section class="meeting-invite wrap"><div><h2>Sua equipe precisa<br />de um processo de vendas?</h2><p>Fale com a Poliniza no WhatsApp. Conte como sua equipe atende hoje e combine uma reunião para avaliar a implantação.</p></div><a class="button" href={commercialWhatsApp} target="_blank" rel="noopener noreferrer">Falar no WhatsApp <Arrow /></a></section>
