@@ -1,0 +1,1 @@
+export const commercialWhatsApp = `https://wa.me/5524992680214?text=${encodeURIComponent('Olá! Quero conhecer o Processo Comercial Poliniza e conversar sobre o atendimento e as vendas da minha empresa.')}`;

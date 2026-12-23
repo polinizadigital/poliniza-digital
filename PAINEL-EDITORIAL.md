@@ -30,7 +30,19 @@ Datas futuras não são um agendador. O artigo só entra em uma geração do sit
 
 Editar o título de um artigo existente preserva sua URL: renomear arquivos pelo painel está desativado. Excluir um artigo remove sua página no próximo build; links externos antigos podem passar a retornar 404.
 
-## Quando algo falhar
+## Transformar carrossel em artigo
+
+1. Abrir **Novo artigo** e preencher título, resumo, categoria e data.
+2. Escrever um texto que desenvolva o tema: contexto, explicação, exemplo e orientação prática. Não basta repetir o texto das artes.
+3. Em **Imagens do carrossel**, adicionar as páginas em ordem. Cada imagem precisa do campo **Texto e descrição da página**, incluindo a mensagem escrita na arte para quem usa leitor de tela.
+4. Opcionalmente, preencher **Link da publicação no Instagram** com o endereço limpo da publicação.
+5. Escolher uma capa separada se desejar. Revisar o texto e as imagens, desativar rascunho e salvar.
+6. O site apresenta as imagens em uma galeria horizontal, navegável por toque, teclado e botões. Não há rotação automática nem dependência de login no Instagram.
+7. Os três artigos públicos mais recentes entram na home após o build e a implantação. Alterar o título preserva o endereço do artigo; não é necessário editar a home.
+
+O campo de carrossel usa uma lista de objetos conforme a documentação oficial: https://pagescms.org/docs/configuration/fields/object/ . As imagens devem ser enviadas à biblioteca; informar apenas o link do Instagram não importa o conteúdo automaticamente.
+
+## Quando algo falhar na publicação
 
 - Falha no GitHub Actions: o build não é publicado. Corrigir o campo apontado no log e salvar novamente. O site no ar continua na última versão implantada.
 - GitHub verde, Hostinger desatualizada: conferir a implantação da branch production no painel e limpar o cache da CDN.

@@ -1,0 +1,10 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section class="commercial-highlight wrap" aria-labelledby="commercial-heading">
+  <div class="commercial-highlight-copy"><p class="commercial-eyebrow">Processo Comercial Poliniza</p><h2 id="commercial-heading">Seu cliente chamou.<br />Quem acompanha<br /><span>o próximo passo?</span></h2><p>Estruturamos o caminho entre a atração e o acompanhamento da venda: processo comercial, CRM Poliniza, WhatsApp, conteúdo e treinamento da equipe.</p><a class="button" href="/processo-comercial/">Conheça como funciona <Arrow /></a></div>
+  <figure><img src="/assets/nature/hero-bee.webp" alt="Abelha conectando flores ao recolher pólen" width="1200" height="1200" loading="lazy" /><figcaption>Da primeira conversa ao acompanhamento da oportunidade.</figcaption></figure>
+</section>
+<style>
+  .commercial-highlight{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center;padding-block:80px}.commercial-eyebrow{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);margin-bottom:20px}.commercial-highlight-copy>p:not(.commercial-eyebrow){max-width:550px;margin-top:25px}.commercial-highlight .button{margin-top:28px}.commercial-highlight figure{margin:0;position:relative;overflow:hidden;border-radius:18px}.commercial-highlight img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 350ms var(--ease)}.commercial-highlight figcaption{position:absolute;bottom:0;inset-inline:0;padding:70px 25px 25px;background:linear-gradient(transparent,rgba(36,22,55,.85));color:var(--paper);font-size:.85rem}@media(hover:hover) and (prefers-reduced-motion:no-preference){.commercial-highlight figure:hover img{transform:scale(1.035)}}@media(max-width:900px){.commercial-highlight{gap:30px;grid-template-columns:1fr;padding-block:50px}.commercial-highlight img{aspect-ratio:16/10}}
+</style>

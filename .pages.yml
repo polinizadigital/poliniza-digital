@@ -73,6 +73,29 @@ content:
         label: Descrição da imagem de capa
         description: Obrigatória quando houver capa. Descreva o que aparece na imagem, para pessoas que usam leitor de tela.
         type: string
+      - name: instagramUrl
+        label: Link da publicação no Instagram
+        description: Opcional. Use o endereço https://www.instagram.com/p/CODIGO/ sem os parâmetros de compartilhamento.
+        type: string
+      - name: carousel
+        label: Imagens do carrossel
+        description: Opcional. Adicione as imagens na ordem da publicação; até 20 páginas. O artigo continua sendo escrito no campo Texto.
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Imagem da página
+            type: image
+            required: true
+            options:
+              media: imagens
+              extensions: [jpg, jpeg, png, webp, avif, gif]
+              maxsize: 2MB
+          - name: alt
+            label: Texto e descrição da página
+            description: Transcreva a mensagem principal da arte e descreva o que for relevante para quem não vê a imagem.
+            type: text
+            required: true
       - name: body
         label: Texto do artigo
         type: rich-text

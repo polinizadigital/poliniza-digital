@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import MeetingInvite from '../components/MeetingInvite.astro';
 import PostCard from '../components/PostCard.astro';
+import CommercialHighlight from '../components/CommercialHighlight.astro';
 import { solutions, workingSteps } from '../data/solutions';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 3);
@@ -17,6 +18,7 @@ const posts = (await getPosts()).slice(0, 3);
     <div class="hero-foot"><span>Crescimento começa com direção.</span><span>Marketing · Vendas · Operação</span></div>
   </section>
 
+  <CommercialHighlight />
   <section class="pain-section" id="solucoes">
     <div class="wrap"><div class="section-intro"><h2>O que está travando<br />o seu próximo passo?</h2><p>Às vezes falta direção. Às vezes, processo. Nem sempre a resposta é fazer mais.</p></div>
     <div class="pain-explorer">

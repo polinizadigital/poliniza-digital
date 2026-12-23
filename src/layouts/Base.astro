@@ -36,6 +36,7 @@ const approvalPreview = import.meta.env.EDITORIAL_PREVIEW === 'true';
       <a href="/" class="brand" aria-label="Poliniza Digital — início"><img src="/assets/brand/poliniza-original.png" alt="Poliniza Agência Digital" width="860" height="357" /></a>
       <button class="menu-toggle" aria-controls="navigation" aria-expanded="false"><span>Menu</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
       <nav id="navigation" aria-label="Principal">
+        <a href="/processo-comercial/" aria-current={path.startsWith('/processo-comercial') ? 'page' : undefined}>Processo comercial</a>
         <a href="/solucoes/" aria-current={path.startsWith('/solucoes') ? 'page' : undefined}>Soluções</a>
         <a href="/metodo/" aria-current={path.startsWith('/metodo') ? 'page' : undefined}>Método Poliniza</a>
         <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Insights</a>
@@ -61,3 +62,6 @@ const approvalPreview = import.meta.env.EDITORIAL_PREVIEW === 'true';
     </script>
   </body>
 </html>
+<style>
+  @media(min-width:901px) and (max-width:1150px){.site-header{gap:18px}.site-header .brand{width:145px}.site-header nav{gap:16px}.site-header nav>a{font-size:.76rem}.site-header nav>.button{padding:13px;gap:12px}}
+</style>
