@@ -1,30 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
 import Arrow from '../components/Arrow.astro';
+import { commercialWhatsApp } from '../lib/commercial';
 ---
-<Base title="Avalie a implantação do seu processo comercial — Poliniza" description="Conte como sua equipe atende, usa o CRM e acompanha as vendas. Solicite uma reunião sobre o Processo Comercial Poliniza pelo WhatsApp.">
-  <section class="contact-layout wrap"><div class="contact-intro"><h1>Vamos organizar<br /><span>o seu processo<br />de vendas.</span></h1><p class="lead">Sua empresa precisa implantar um CRM, organizar o WhatsApp ou preparar a equipe para acompanhar as oportunidades?</p><p>Conte como funciona seu comercial. O formulário prepara uma mensagem para você revisar e enviar no WhatsApp. No atendimento, combinamos uma reunião para avaliar a implantação com a Poliniza.</p><figure class="contact-botanical"><img src="/assets/nature/flowers.webp" alt="Flores brancas e abelhas em um ramo" width="1200" height="614" loading="lazy" /></figure><div class="contact-direct"><a class="text-link" href="https://wa.me/5524992680214" target="_blank" rel="noopener noreferrer">Prefiro falar direto no WhatsApp <Arrow /></a><a href="mailto:contato@polinizadigital.com.br">contato@polinizadigital.com.br</a></div></div>
-  <form id="meeting-form" class="meeting-form"><h2>Como funciona seu comercial hoje?</h2><div class="field-row"><label>Seu nome<input name="nome" autocomplete="name" required maxlength="100" placeholder="Como podemos chamar você?" /></label><label>Seu email<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="voce@empresa.com.br" /></label></div><label>Empresa<input name="empresa" autocomplete="organization" required maxlength="150" placeholder="Nome da sua empresa" /></label><label>O que mais precisa de atenção?<select name="interesse"><option value="">Quero avaliar a implantação</option><option value="processo-comercial">Processo comercial completo</option><option value="direcao">Conteúdo e entrada de contatos</option><option value="vendas">CRM e acompanhamento de propostas</option><option value="operacao">Atendimento e automação de WhatsApp</option><option value="equipe">Treinamento e rotina da equipe</option></select></label><label>Conte um pouco sobre o momento do negócio<textarea name="mensagem" rows="4" required minlength="10" maxlength="2000" placeholder="Os contatos chegam por onde? Usam CRM? Quem acompanha as propostas?"></textarea></label><label class="consent"><input type="checkbox" name="consentimento" required /><span>Li a <a href="/privacidade/">política de privacidade</a> e concordo com o uso destes dados para responder à minha solicitação.</span></label><button class="button" type="submit">Preparar solicitação no WhatsApp <Arrow /></button><p class="form-note">Nenhum dado é enviado por este formulário. O envio acontece quando você confirma a mensagem no WhatsApp.</p><div id="form-result" class="form-result" hidden role="status"><p>Sua mensagem está pronta. Abra o WhatsApp para revisar e enviar. A reunião ainda precisa ter o horário combinado.</p><a class="button" id="whatsapp-message" href="https://wa.me/5524992680214" target="_blank" rel="noopener noreferrer">Abrir WhatsApp para enviar <Arrow /></a></div><noscript><p>Para preparar a mensagem, ative o JavaScript ou <a href="https://wa.me/5524992680214">fale diretamente no WhatsApp</a>.</p></noscript></form></section>
-</Base>
-<script>
-  const form = document.querySelector<HTMLFormElement>('#meeting-form');
-  const select = form?.querySelector<HTMLSelectElement>('[name="interesse"]');
-  const interest = new URLSearchParams(location.search).get('interesse');
-  if (select && interest && [...select.options].some(option => option.value === interest)) select.value = interest;
-  form?.addEventListener('submit', event => {
-    event.preventDefault();
-    for (const name of ['nome', 'empresa', 'mensagem']) {
-      const field = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
-      const minimum = name === 'mensagem' ? 10 : 1;
-      field.setCustomValidity(field.value.trim().length >= minimum ? '' : name === 'mensagem' ? 'Conte um pouco mais: escreva pelo menos 10 caracteres.' : 'Preencha este campo com seu nome ou empresa.');
-    }
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const text = `Olá, Poliniza! Gostaria de solicitar uma reunião.\n\nNome: ${String(data.get('nome')).trim()}\nEmail: ${String(data.get('email')).trim()}\nEmpresa: ${String(data.get('empresa')).trim()}\nInteresse: ${select?.selectedOptions[0]?.textContent || 'Conversa inicial'}\n\n${String(data.get('mensagem')).trim()}\n\nPodemos combinar um horário?`;
-    const link = document.querySelector<HTMLAnchorElement>('#whatsapp-message');
-    if (link) link.href = `https://wa.me/5524992680214?text=${encodeURIComponent(text)}`;
-    const result = document.querySelector<HTMLElement>('#form-result');
-    if (result) { result.hidden = false; result.scrollIntoView({ behavior: 'instant', block: 'nearest' }); }
-  });
-  form?.addEventListener('input', event => { if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity(''); const result = document.querySelector<HTMLElement>('#form-result'); if (result) result.hidden = true; });
-</script>
+<Base title="Avalie seu processo de vendas â€” Poliniza" description="Solicite uma conversa sobre CRM, automaÃ§Ã£o de WhatsApp e processo comercial."><section class="contact-layout wrap"><div class="contact-intro"><p class="eyebrow section-kicker">Processo Comercial Poliniza</p><h1>Organize<br /><span>o caminho<br />da venda.</span></h1><p class="lead">Conte como sua empresa recebe os contatos e acompanha as propostas. Vamos avaliar a implantaÃ§Ã£o com vocÃª.</p><figure class="contact-botanical"><img src="/assets/nature/flowers.webp" alt="Abelhas entre flores brancas" width="1200" height="614" loading="lazy" /></figure><a class="button" href={commercialWhatsApp} target="_blank" rel="noopener noreferrer">Falar no WhatsApp <Arrow /></a></div><LeadForm /></section></Base>

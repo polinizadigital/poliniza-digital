@@ -1,0 +1,32 @@
+---
+import Arrow from './Arrow.astro';
+import { commercialWhatsApp } from '../lib/commercial';
+---
+<div class="lead-form-panel"><p class="eyebrow">Vamos avaliar sua operaÃ§Ã£o</p><h2>Conte onde a venda trava.</h2><p>Preencha os dados para a Poliniza entrar em contato sobre a implantaÃ§Ã£o. A reuniÃ£o Ã© combinada no atendimento.</p>
+<form class="lead-form" data-lead-form action="/api/solicitacao.php" method="post"><div class="field-row"><label>Seu nome<input name="name" autocomplete="name" required minlength="2" maxlength="120" /></label><label>Empresa<input name="company" autocomplete="organization" required minlength="2" maxlength="160" /></label></div><div class="field-row"><label>WhatsApp com DDD<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="25" placeholder="(00) 00000-0000" /></label><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="254" /></label></div><label>Qual Ã© o principal problema?<select name="interest" required><option value="">Selecione</option><option>Preciso implantar um CRM</option><option>Tenho CRM, mas falta processo</option><option>Preciso organizar o WhatsApp</option><option>Minha equipe precisa de treinamento</option><option>Quero estruturar o comercial completo</option></select></label><label>Como funciona seu atendimento hoje? <span class="inline-note">Opcional</span><textarea name="message" rows="3" maxlength="1800" placeholder="De onde chegam os contatos e quem acompanha as propostas?"></textarea></label><label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label><label class="consent"><input type="checkbox" name="contactPermission" required /><span>Li a <a href="/privacidade/">polÃ­tica de privacidade</a> e autorizo o contato da Poliniza para atender esta solicitaÃ§Ã£o.</span></label><button class="button" type="submit">Quero avaliar minha operaÃ§Ã£o <Arrow /></button><p class="inline-note" style="margin-top:12px">Seus dados serÃ£o usados para responder a esta solicitaÃ§Ã£o.</p><div class="form-feedback" data-form-feedback hidden role="status" tabindex="-1"></div><noscript><p>Ative o JavaScript para enviar por este formulÃ¡rio ou <a href={commercialWhatsApp}>fale com a Poliniza no WhatsApp</a>.</p></noscript></form></div>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach(form=>{
+    const submit=form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const feedback=form.querySelector<HTMLElement>('[data-form-feedback]')!;
+    let requestId=crypto.randomUUID();
+    let sending=false;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();if(sending||!form.reportValidity())return;
+      const fields=new FormData(form);
+      const phone=String(fields.get('phone')||'').replace(/\D/g,'');
+      if(phone.length<10||phone.length>15){feedback.hidden=false;feedback.dataset.error='true';feedback.textContent='Informe um WhatsApp vÃ¡lido com DDD.';form.querySelector<HTMLInputElement>('[name=phone]')?.focus();return;}
+      const tracking:Record<string,string>={};const params=new URLSearchParams(location.search);
+      ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(key=>{const value=params.get(key);if(value)tracking[key]=value.slice(0,120);});
+      const payload={requestId,name:String(fields.get('name')||'').trim(),company:String(fields.get('company')||'').trim(),phone,email:String(fields.get('email')||'').trim(),interest:fields.get('interest'),message:String(fields.get('message')||'').trim(),website:fields.get('website'),contactPermission:fields.get('contactPermission')==='on',landingPath:location.pathname,tracking};
+      sending=true;submit.disabled=true;feedback.hidden=false;feedback.dataset.error='false';feedback.textContent='Enviando sua solicitaÃ§Ã£oâ€¦';
+      try{
+        const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
+        const result=await response.json().catch(()=>null);
+        if(!response.ok||result?.accepted!==true)throw Error(result?.message||'NÃ£o foi possÃ­vel confirmar o recebimento. Tente novamente ou fale pelo WhatsApp.');
+        feedback.textContent='SolicitaÃ§Ã£o recebida. A Poliniza entrarÃ¡ em contato pelos canais informados. Se preferir, vocÃª tambÃ©m pode falar pelo WhatsApp.';
+        form.reset();requestId=crypto.randomUUID();feedback.focus();
+      }catch(error){feedback.dataset.error='true';feedback.textContent=error instanceof Error&&error.name!=='TimeoutError'&&error.name!=='TypeError'?error.message:'NÃ£o foi possÃ­vel confirmar o recebimento. Tente novamente com os mesmos dados ou fale no WhatsApp.';feedback.focus();}
+      finally{sending=false;submit.disabled=false;}
+    });
+  });
+</script>

@@ -1,7 +1,7 @@
 Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
-Redirect 301 /sobre /#sobre
+Redirect 301 /sobre /processo-comercial/#projetos
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -9,3 +9,8 @@ Redirect 301 /sobre /#sobre
     Header always set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+RedirectMatch 301 ^/blog/?$ /
+RedirectMatch 301 ^/solucoes/?$ /processo-comercial/
+RedirectMatch 301 ^/metodo/?$ /processo-comercial/#metodo
+AddType text/vtt .vtt

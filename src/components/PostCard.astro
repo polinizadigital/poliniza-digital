@@ -2,10 +2,13 @@
 import Arrow from './Arrow.astro';
 import { articleCover, readingMinutes } from '../lib/editorial';
 const { post } = Astro.props;
+const offer = post.data.kind === 'oferta';
+const target = offer ? '/processo-comercial/?origem=publicacao' : `/blog/${post.id}/`;
 ---
 <article class="post-card" data-category={post.data.category} data-search={`${post.data.title} ${post.data.description} ${post.data.category}`}>
-  <a class="post-art" href={`/blog/${post.id}/`} tabindex="-1" aria-hidden="true"><img src={articleCover(post)} alt="" width="1200" height="675" loading="lazy" /></a>
-  <div class="post-meta"><span>{post.data.category}</span><span>{readingMinutes(post)} min de leitura</span></div>
-  {post.data.draft && <p class="draft-label">Rascunho editorial · em revisão</p>}
-  <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p><a class="text-link" href={`/blog/${post.id}/`}>Ler artigo <Arrow /></a>
+  <a class="post-art" href={target} tabindex="-1" aria-hidden="true"><img src={articleCover(post)} alt="" width="1200" height="675" loading="lazy" /></a>
+  <div class="post-meta"><span>{post.data.category}{post.data.videoFile || post.data.videoUrl ? ' Â· VÃ­deo' : ''}</span><time datetime={post.data.date.toISOString()}>{new Intl.DateTimeFormat('pt-BR',{dateStyle:'medium',timeZone:'UTC'}).format(post.data.date)}</time></div>
+  {offer && <span class="story-label">SoluÃ§Ã£o Poliniza</span>}
+  {post.data.draft && <p class="draft-label">Rascunho editorial Â· em revisÃ£o</p>}
+  <h3><a href={target}>{post.data.title}</a></h3><p>{post.data.description}</p><a class="text-link" href={target}>{offer ? post.data.ctaLabel || 'Conhecer a soluÃ§Ã£o' : 'Ler publicaÃ§Ã£o'} <Arrow /></a>
 </article>

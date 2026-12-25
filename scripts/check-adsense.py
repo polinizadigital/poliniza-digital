@@ -14,6 +14,7 @@ class Page(HTMLParser):
         self.in_head = False
         self.noindex = False
         self.snippets = []
+        self.editorial = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -21,6 +22,8 @@ class Page(HTMLParser):
             self.in_head = True
         if tag == 'meta' and attrs.get('name') == 'robots':
             self.noindex = 'noindex' in attrs.get('content', '')
+        if tag == 'meta' and attrs.get('name') == 'poliniza-content-kind':
+            self.editorial = attrs.get('content') == 'editorial'
         if tag == 'script' and 'adsbygoogle.js' in attrs.get('src', ''):
             self.snippets.append((self.in_head, attrs))
 
@@ -34,7 +37,7 @@ inserted = 0
 for path in pages:
     page = Page()
     page.feed(path.read_text(encoding='utf-8'))
-    expected_count = 0 if preview or page.noindex else 1
+    expected_count = 1 if not preview and not page.noindex and page.editorial else 0
     assert len(page.snippets) == expected_count, f'{path}: incorrect snippet count'
     for in_head, attrs in page.snippets:
         assert in_head and attrs['src'] == expected, f'{path}: wrong location or client'
@@ -42,5 +45,5 @@ for path in pages:
     inserted += len(page.snippets)
 assert authorized in (root / 'ads.txt').read_text(encoding='utf-8').splitlines()
 privacy = (root / 'privacidade/index.html').read_text(encoding='utf-8')
-assert ('Configurações de anúncios do Google' in privacy) != preview
+assert ('ConfiguraÃ§Ãµes de anÃºncios do Google' in privacy) != preview
 print(f'AdSense: {len(pages)} HTML checked; {inserted} exact async head snippets; ads.txt and privacy match the build mode.')

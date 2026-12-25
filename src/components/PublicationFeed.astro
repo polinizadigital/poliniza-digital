@@ -1,0 +1,25 @@
+---
+import PostCard from './PostCard.astro';
+import Arrow from './Arrow.astro';
+import { getPosts } from '../lib/posts';
+import { articleCover } from '../lib/editorial';
+const posts = await getPosts();
+const featured = posts.find(post => post.data.featured) || posts[0];
+const remaining = posts.filter(post => post.id !== featured?.id);
+const target = featured?.data.kind === 'oferta' ? '/processo-comercial/?origem=destaque' : `/blog/${featured?.id}/`;
+---
+<section class="editorial-intro wrap"><div><p class="eyebrow section-kicker">Poliniza Insights Â· CRM, WhatsApp e vendas</p><h1>Menos conversa perdida.<br /><em>Mais processo comercial.</em></h1></div><p>Guias, exemplos e soluÃ§Ãµes para sua equipe receber, organizar e acompanhar cada oportunidade.</p></section>
+{featured && <section class="featured-story wrap" aria-labelledby="featured-title"><figure><a href={target} tabindex="-1" aria-hidden="true"><img src={articleCover(featured)} alt="" width="1200" height="960" fetchpriority="high" /></a></figure><div class="featured-copy"><span class="story-label">{featured.data.kind === 'oferta' ? 'SoluÃ§Ã£o Poliniza Â· em destaque' : 'PublicaÃ§Ã£o em destaque'}</span><h2 id="featured-title">{featured.data.title}</h2><p>{featured.data.description}</p><a class="button" href={target}>{featured.data.kind === 'oferta' ? featured.data.ctaLabel || 'Quero organizar minhas vendas' : 'Ler publicaÃ§Ã£o'} <Arrow /></a><p class="small-note">{featured.data.kind === 'oferta' ? 'Processo comercial + CRM + WhatsApp + equipe treinada.' : featured.data.author}</p></div></section>}
+<section class="blog-content wrap" aria-label="PublicaÃ§Ãµes"><div class="blog-toolbar"><div class="blog-filters" aria-label="Filtrar por tema">{['Todos','EstratÃ©gia','Vendas','AutomaÃ§Ã£o'].map((category,index)=><button class="filter-button" data-filter={category} aria-pressed={index===0}>{category}</button>)}</div><label class="search-label" for="blog-search">Buscar<input type="search" id="blog-search" placeholder="Qual assunto procura?" autocomplete="off" /></label></div><p class="results-count" id="results-count" aria-live="polite">{remaining.length} publicaÃ§Ãµes para explorar</p><div class="post-grid" id="posts-grid">{remaining.map(post=><PostCard post={post} />)}</div><div class="no-results" id="no-results" hidden><p>Nenhuma publicaÃ§Ã£o encontrada. Tente outro assunto.</p><button class="button" id="clear-filters">Limpar filtros</button></div></section>
+<section class="newsletter-call wrap"><div><p class="eyebrow section-kicker">AplicaÃ§Ã£o na sua empresa</p><h2>O prÃ³ximo contato precisa de um prÃ³ximo passo.</h2><p>ConheÃ§a a implantaÃ§Ã£o do CRM, da automaÃ§Ã£o de WhatsApp e da rotina comercial da Poliniza.</p></div><a class="button" href="/processo-comercial/">Ver a soluÃ§Ã£o <Arrow /></a></section>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#blog-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('.post-card')];
+  const count = document.querySelector('#results-count');
+  let category = 'Todos';
+  const normalize = (value:string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function filter(){const term=normalize(input?.value.trim()||'');let visible=0;cards.forEach(card=>{const match=(category==='Todos'||card.dataset.category===category)&&normalize(card.dataset.search||'').includes(term);card.hidden=!match;if(match)visible++;});if(count)count.textContent=`${visible} ${visible===1?'publicaÃ§Ã£o encontrada':'publicaÃ§Ãµes encontradas'}`;const empty=document.querySelector<HTMLElement>('#no-results');if(empty)empty.hidden=visible>0;}
+  document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter||'Todos';document.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));filter();}));
+  input?.addEventListener('input',filter);
+  document.querySelector('#clear-filters')?.addEventListener('click',()=>{category='Todos';if(input)input.value='';document.querySelectorAll<HTMLElement>('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.filter==='Todos')));filter();input?.focus();});
+</script>

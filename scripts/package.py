@@ -1,4 +1,4 @@
-"""Empacota a saída já construída e as fontes, sem dependências ou estado local."""
+"""Empacota a saÃ­da jÃ¡ construÃ­da e as fontes, sem dependÃªncias ou estado local."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -12,7 +12,7 @@ with ZipFile(out / 'poliniza-hostinger.zip', 'w', ZIP_DEFLATED) as archive:
         if path.is_file():
             archive.write(path, path.relative_to(root / 'dist'))
 
-skip = {'node_modules', 'dist', '.astro', '.git', '.playwright-cli', 'output', '__pycache__', 'assets'}
+skip = {'node_modules', 'dist', '.astro', '.git', '.playwright-cli', 'output', '__pycache__', 'assets', '.poliniza-site-data'}
 runtime = {'questions', 'mocks', 'review'}
 with ZipFile(out / 'poliniza-github.zip', 'w', ZIP_DEFLATED) as archive:
     for path in sorted(root.rglob('*')):

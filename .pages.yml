@@ -7,6 +7,13 @@ media:
     extensions: [jpg, jpeg, png, webp, avif, gif]
     maxsize: 2MB
     rename: safe
+  - name: videos
+    label: VÃ­deos e legendas
+    input: public/uploads/videos
+    output: /uploads/videos
+    extensions: [mp4, webm, vtt]
+    maxsize: 25MB
+    rename: safe
 
 content:
   - name: artigos
@@ -29,62 +36,104 @@ content:
         order: desc
     fields:
       - name: title
-        label: Título
+        label: TÃ­tulo
         type: string
         required: true
       - name: description
         label: Resumo
-        description: Uma ou duas frases que apresentam o artigo no blog e na página principal.
+        description: Uma ou duas frases que apresentam o artigo no blog e na pÃ¡gina principal.
         type: text
         required: true
       - name: category
         label: Tema
         type: select
         required: true
-        default: Estratégia
+        default: EstratÃ©gia
         options:
-          values: [Estratégia, Vendas, Automação]
+          values: [EstratÃ©gia, Vendas, AutomaÃ§Ã£o]
       - name: author
         label: Autoria
         type: string
         required: true
         default: Equipe Poliniza
       - name: date
-        label: Data de publicação
-        description: Use hoje ou uma data passada. Data futura só entra no site após uma nova geração nessa data.
+        label: Data de publicaÃ§Ã£o
+        description: Use hoje ou uma data passada. Data futura sÃ³ entra no site apÃ³s uma nova geraÃ§Ã£o nessa data.
         type: date
         required: true
         options:
           format: yyyy-MM-dd
       - name: draft
         label: Manter como rascunho
-        description: Ativado significa que o texto fica fora do site. Desative depois da revisão para publicar.
+        description: Ativado significa que o texto fica fora do site. Desative depois da revisÃ£o para publicar.
         type: boolean
         default: true
+      - name: kind
+        label: Tipo de publicaÃ§Ã£o
+        type: select
+        default: editorial
+        options:
+          values:
+            - value: editorial
+              label: ConteÃºdo do blog
+            - value: oferta
+              label: Chamada para a soluÃ§Ã£o
+      - name: featured
+        label: Destacar na primeira tela
+        type: boolean
+        default: false
+      - name: ctaLabel
+        label: Texto do botÃ£o da chamada comercial
+        description: Usado quando o tipo Ã© Chamada para a soluÃ§Ã£o. O botÃ£o leva Ã  landing page.
+        type: string
+      - name: videoFile
+        label: VÃ­deo em arquivo
+        description: Opcional. MP4 ou WebM de atÃ© 25 MB. Para vÃ­deos maiores, use o campo YouTube.
+        type: file
+        options:
+          media: videos
+          extensions: [mp4, webm]
+          maxsize: 25MB
+      - name: videoUrl
+        label: VÃ­deo do YouTube
+        description: Opcional. Informe o link do YouTube ou envie um arquivo acima; use apenas uma opÃ§Ã£o.
+        type: string
+      - name: videoCaptions
+        label: Legendas do vÃ­deo
+        description: Opcional. Arquivo WebVTT com extensÃ£o .vtt para o vÃ­deo enviado.
+        type: file
+        options:
+          media: videos
+          extensions: [vtt]
+          maxsize: 1MB
+      - name: videoTranscript
+        label: ConteÃºdo do vÃ­deo em texto
+        description: ObrigatÃ³rio quando houver vÃ­deo. Transcreva a fala e descreva informaÃ§Ãµes visuais importantes.
+        type: text
       - name: cover
         label: Imagem de capa
-        description: Opcional. Sem imagem, usamos a fotografia botânica do tema. Prefira uma imagem horizontal em WebP ou JPG, de até 2 MB.
+        description: Opcional. Sem imagem, usamos a fotografia botÃ¢nica do tema. Prefira uma imagem horizontal em WebP ou JPG, de atÃ© 2 MB.
         type: image
         options:
           media: imagens
           extensions: [jpg, jpeg, png, webp, avif, gif]
           maxsize: 2MB
       - name: coverAlt
-        label: Descrição da imagem de capa
-        description: Obrigatória quando houver capa. Descreva o que aparece na imagem, para pessoas que usam leitor de tela.
+        label: DescriÃ§Ã£o da imagem de capa
+        description: ObrigatÃ³ria quando houver capa. Descreva o que aparece na imagem, para pessoas que usam leitor de tela.
         type: string
       - name: instagramUrl
-        label: Link da publicação no Instagram
-        description: Opcional. Use o endereço https://www.instagram.com/p/CODIGO/ sem os parâmetros de compartilhamento.
+        label: Link da publicaÃ§Ã£o no Instagram
+        description: Opcional. Use o endereÃ§o https://www.instagram.com/p/CODIGO/ sem os parÃ¢metros de compartilhamento.
         type: string
       - name: carousel
         label: Imagens do carrossel
-        description: Opcional. Adicione as imagens na ordem da publicação; até 20 páginas. O artigo continua sendo escrito no campo Texto.
+        description: Opcional. Adicione as imagens na ordem da publicaÃ§Ã£o; atÃ© 20 pÃ¡ginas. O artigo continua sendo escrito no campo Texto.
         type: object
         list: true
         fields:
           - name: image
-            label: Imagem da página
+            label: Imagem da pÃ¡gina
             type: image
             required: true
             options:
@@ -92,8 +141,8 @@ content:
               extensions: [jpg, jpeg, png, webp, avif, gif]
               maxsize: 2MB
           - name: alt
-            label: Texto e descrição da página
-            description: Transcreva a mensagem principal da arte e descreva o que for relevante para quem não vê a imagem.
+            label: Texto e descriÃ§Ã£o da pÃ¡gina
+            description: Transcreva a mensagem principal da arte e descreva o que for relevante para quem nÃ£o vÃª a imagem.
             type: text
             required: true
       - name: body

@@ -1,14 +1,14 @@
 type Article = {
   body?: string;
-  data: { category: string; cover?: string; coverAlt?: string; readingMinutes?: number };
+  data: { category: string; cover?: string; coverAlt?: string; readingMinutes?: number; kind?: string };
 };
 
 const botanicalCovers: Record<string, string> = {
-  Estratégia: 'seeds', Vendas: 'flowers', Automação: 'pollen',
+  EstratÃ©gia: 'seeds', Vendas: 'flowers', AutomaÃ§Ã£o: 'pollen',
 };
 
 export function articleCover(post: Article) {
-  return post.data.cover?.trim() || `/assets/nature/${botanicalCovers[post.data.category] || 'seeds'}.webp`;
+  return post.data.cover?.trim() || (post.data.kind === 'oferta' ? '/assets/nature/hero-bee.webp' : `/assets/nature/${botanicalCovers[post.data.category] || 'seeds'}.webp`);
 }
 
 export function readingMinutes(post: Article) {

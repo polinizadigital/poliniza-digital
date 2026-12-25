@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import '../styles/editorial.css';
+import Arrow from '../components/Arrow.astro';
+import { adsenseClient, adsenseEnabled } from '../lib/adsense';
+const { title = 'Poliniza Insights â€” WhatsApp, CRM e vendas na prÃ¡tica', description = 'ConteÃºdo e soluÃ§Ãµes para organizar o WhatsApp, usar o CRM e acompanhar as vendas. ConheÃ§a o Processo Comercial Poliniza.', noindex = false, contentKind = 'page' } = Astro.props;
+const preview = import.meta.env.EDITORIAL_PREVIEW === 'true';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const advertising = contentKind === 'editorial' && adsenseEnabled(Astro.site, noindex);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><meta name="theme-color" content="#f8f6ef" />
+    <meta name="robots" content={noindex || preview ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="poliniza-content-kind" content={contentKind} />
+    {adsenseEnabled(Astro.site, noindex) && <meta name="google-adsense-account" content={adsenseClient} />}
+    <meta property="og:type" content={contentKind === 'editorial' ? 'article' : 'website'} /><meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {advertising && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
+    <header class="site-header wrap">
+      <a href="/" class="brand" aria-label="Poliniza Digital â€” publicaÃ§Ãµes"><img src="/assets/brand/poliniza-original.png" alt="Poliniza AgÃªncia Digital" width="860" height="357" /></a>
+      <button class="menu-toggle" aria-controls="navigation" aria-expanded="false"><span>Menu</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
+      <nav id="navigation" aria-label="Principal">
+        <a href="/" aria-current={path === '/' || path.startsWith('/blog') ? 'page' : undefined}>PublicaÃ§Ãµes</a>
+        <a href="/processo-comercial/" aria-current={path === '/processo-comercial/' ? 'page' : undefined}>Nossa soluÃ§Ã£o</a>
+        <a href="/processo-comercial/#metodo">Como funciona</a>
+        <a class="button button-small" href="/processo-comercial/#conversar">Organizar minhas vendas <Arrow /></a>
+      </nav>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="editorial-footer"><div class="wrap footer-main"><a class="brand" href="/" aria-label="Poliniza Digital â€” inÃ­cio"><img src="/assets/brand/poliniza-original.png" alt="Poliniza AgÃªncia Digital" width="860" height="357" loading="lazy" /></a><p>O contato chegou.<br />DÃª continuidade Ã  venda.</p><a href="/processo-comercial/" class="text-link">ConheÃ§a a soluÃ§Ã£o <Arrow /></a></div><div class="wrap footer-bottom"><span>Â© {new Date().getFullYear()} Poliniza Digital</span><div><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="mailto:comercial@agenciapoliniza.com.br">Contato</a></div></div></footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector<HTMLElement>('#navigation');
+      const close = () => { button?.setAttribute('aria-expanded', 'false'); nav?.classList.remove('is-open'); };
+      button?.addEventListener('click', () => { const open = button.getAttribute('aria-expanded') !== 'true'; button.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('is-open', open); });
+      nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') { close(); button.focus(); } });
+      document.addEventListener('click', event => { if (event.target instanceof Node && !nav?.contains(event.target) && !button?.contains(event.target)) close(); });
+      matchMedia('(min-width:901px)').addEventListener('change', close);
+    </script>
+  </body>
+</html>
