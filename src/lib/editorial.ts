@@ -4,7 +4,7 @@ type Article = {
 };
 
 const botanicalCovers: Record<string, string> = {
-  EstratÃ©gia: 'seeds', Vendas: 'flowers', AutomaÃ§Ã£o: 'pollen',
+  Estratégia: 'seeds', Vendas: 'flowers', Automação: 'pollen',
 };
 
 export function articleCover(post: Article) {

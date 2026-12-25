@@ -45,5 +45,5 @@ for path in pages:
     inserted += len(page.snippets)
 assert authorized in (root / 'ads.txt').read_text(encoding='utf-8').splitlines()
 privacy = (root / 'privacidade/index.html').read_text(encoding='utf-8')
-assert ('ConfiguraÃ§Ãµes de anÃºncios do Google' in privacy) != preview
+assert ('Configurações de anúncios do Google' in privacy) != preview
 print(f'AdSense: {len(pages)} HTML checked; {inserted} exact async head snippets; ads.txt and privacy match the build mode.')

@@ -1,19 +1,19 @@
-# PublicaÃ§Ã£o na Hostinger â€” versÃ£o 25/12/2026
+# Publicação na Hostinger — versão 25/12/2026
 
-1. Baixe o novo ZIP identificado como portal-blog-landing, e faÃ§a backup dos arquivos atuais da hospedagem.
-2. Abra Gerenciador de arquivos â†’ public_html do domÃ­nio polinizadigital.com.br.
-3. Envie e extraia o ZIP na raiz de public_html. Autorize a substituiÃ§Ã£o dos arquivos do site. index.html, assets, _astro e api devem ficar diretamente em public_html.
-4. Use PHP 8.3 ou superior disponÃ­vel na conta. NÃ£o sÃ£o necessÃ¡rios npm ou Node na hospedagem: as pÃ¡ginas jÃ¡ estÃ£o compiladas.
-5. No painel Desempenho â†’ CDN, clique Limpar cache. Abra o domÃ­nio sem parÃ¢metros. A entrada agora mostra Poliniza Insights com a chamada de WhatsApp; o botÃ£o abre /processo-comercial/.
-6. Confira no celular, abra um artigo, teste os links do WhatsApp e envie uma solicitaÃ§Ã£o prÃ³pria identificada como teste.
-7. Siga FORMULARIO-HOSTINGER.md para verificar a fila privada e a chegada do aviso em comercial@agenciapoliniza.com.br. Somente depois dessa conferÃªncia considere o recebimento por email validado.
+1. Baixe o novo ZIP identificado como portal-blog-landing, e faça backup dos arquivos atuais da hospedagem.
+2. Abra Gerenciador de arquivos → public_html do domínio polinizadigital.com.br.
+3. Envie e extraia o ZIP na raiz de public_html. Autorize a substituição dos arquivos do site. index.html, assets, _astro e api devem ficar diretamente em public_html.
+4. Use PHP 8.3 ou superior disponível na conta. Não são necessários npm ou Node na hospedagem: as páginas já estão compiladas.
+5. No painel Desempenho → CDN, clique Limpar cache. Abra o domínio sem parâmetros. A entrada agora mostra Poliniza Insights com a chamada de WhatsApp; o botão abre /processo-comercial/.
+6. Confira no celular, abra um artigo, teste os links do WhatsApp e envie uma solicitação própria identificada como teste.
+7. Siga FORMULARIO-HOSTINGER.md para verificar a fila privada e a chegada do aviso em comercial@agenciapoliniza.com.br. Somente depois dessa conferência considere o recebimento por email validado.
 
-O arquivo ZIP contÃ©m apenas arquivos destinados a public_html, incluindo a API PHP. Ele nÃ£o contÃ©m a fila de dados pessoais. NÃ£o envie fontes Astro, node_modules, arquivos .env ou dados privados para public_html.
+O arquivo ZIP contém apenas arquivos destinados a public_html, incluindo a API PHP. Ele não contém a fila de dados pessoais. Não envie fontes Astro, node_modules, arquivos .env ou dados privados para public_html.
 
-## PrÃ³ximas publicaÃ§Ãµes
+## Próximas publicações
 
-O editor estÃ¡ em https://app.pagescms.org â†’ polinizadigital/poliniza-digital â†’ main. Consulte PAINEL-EDITORIAL.md. Salvar no editor gera production no GitHub; para aparecer automaticamente no domÃ­nio, a Hostinger deve implantar essa branch. Nunca implantar main diretamente na pasta pÃºblica.
+O editor está em https://app.pagescms.org → polinizadigital/poliniza-digital → main. Consulte PAINEL-EDITORIAL.md. Salvar no editor gera production no GitHub; para aparecer automaticamente no domínio, a Hostinger deve implantar essa branch. Nunca implantar main diretamente na pasta pública.
 
-## ReversÃ£o
+## Reversão
 
-Se houver problema na publicaÃ§Ã£o, restaure o backup dos arquivos pÃºblicos. Preserve a pasta privada .poliniza-site-data fora de public_html: ela pode conter solicitaÃ§Ãµes recebidas apÃ³s a atualizaÃ§Ã£o. NÃ£o restaure ou apague dados pessoais junto com os arquivos do layout.
+Se houver problema na publicação, restaure o backup dos arquivos públicos. Preserve a pasta privada .poliniza-site-data fora de public_html: ela pode conter solicitações recebidas após a atualização. Não restaure ou apague dados pessoais junto com os arquivos do layout.

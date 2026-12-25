@@ -1,4 +1,4 @@
-"""Empacota a saÃ­da jÃ¡ construÃ­da e as fontes, sem dependÃªncias ou estado local."""
+"""Empacota a saída já construída e as fontes, sem dependências ou estado local."""
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 

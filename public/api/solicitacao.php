@@ -14,27 +14,27 @@ function clean_text(mixed $value, int $max, bool $required = false): string {
     if (!is_string($value)) $value = '';
     $value = trim(str_replace("\0", '', $value));
     $length = function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
-    if ($length > $max || ($required && $length < 2)) respond(422, ['message' => 'Confira os campos obrigatÃ³rios e os limites de texto.']);
+    if ($length > $max || ($required && $length < 2)) respond(422, ['message' => 'Confira os campos obrigatórios e os limites de texto.']);
     return $value;
 }
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST'); respond(405, ['message' => 'Use o formulÃ¡rio do site para enviar uma solicitaÃ§Ã£o.']); }
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { header('Allow: POST'); respond(405, ['message' => 'Use o formulário do site para enviar uma solicitação.']); }
 $allowed = ['https://polinizadigital.com.br', 'https://www.polinizadigital.com.br'];
 if (getenv('POLINIZA_TEST_ORIGIN')) $allowed[] = getenv('POLINIZA_TEST_ORIGIN');
-if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', $allowed, true)) respond(403, ['message' => 'Envie a solicitaÃ§Ã£o pelo site da Poliniza.']);
-if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) respond(415, ['message' => 'Formato de envio invÃ¡lido.']);
+if (!in_array($_SERVER['HTTP_ORIGIN'] ?? '', $allowed, true)) respond(403, ['message' => 'Envie a solicitação pelo site da Poliniza.']);
+if (!str_starts_with(strtolower($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) respond(415, ['message' => 'Formato de envio inválido.']);
 if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 12000) respond(413, ['message' => 'Reduza o tamanho da mensagem.']);
 $raw = file_get_contents('php://input', false, null, 0, 12001);
 if ($raw === false || strlen($raw) > 12000) respond(413, ['message' => 'Mensagem muito longa.']);
 $input = json_decode($raw, true);
-if (!is_array($input)) respond(400, ['message' => 'NÃ£o foi possÃ­vel ler o formulÃ¡rio.']);
+if (!is_array($input)) respond(400, ['message' => 'Não foi possível ler o formulário.']);
 if (!empty($input['website'])) respond(200, ['accepted' => true]);
-if (($input['contactPermission'] ?? null) !== true) respond(422, ['message' => 'Autorize o contato para enviar a solicitaÃ§Ã£o.']);
+if (($input['contactPermission'] ?? null) !== true) respond(422, ['message' => 'Autorize o contato para enviar a solicitação.']);
 $id = $input['requestId'] ?? '';
-if (!is_string($id) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i', $id)) respond(422, ['message' => 'Recarregue a pÃ¡gina e tente novamente.']);
+if (!is_string($id) || !preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i', $id)) respond(422, ['message' => 'Recarregue a página e tente novamente.']);
 $email = clean_text($input['email'] ?? '', 254, true);
-if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) respond(422, ['message' => 'Informe um e-mail vÃ¡lido.']);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) respond(422, ['message' => 'Informe um e-mail válido.']);
 $phone = preg_replace('/\D/', '', clean_text($input['phone'] ?? '', 25, true));
-if (strlen($phone) < 10 || strlen($phone) > 15) respond(422, ['message' => 'Informe um WhatsApp vÃ¡lido com DDD.']);
+if (strlen($phone) < 10 || strlen($phone) > 15) respond(422, ['message' => 'Informe um WhatsApp válido com DDD.']);
 $payload = ['name' => clean_text($input['name'] ?? '', 120, true), 'company' => clean_text($input['company'] ?? '', 160, true), 'email' => $email, 'phone' => $phone, 'interest' => clean_text($input['interest'] ?? '', 120, true), 'message' => clean_text($input['message'] ?? '', 1800), 'contactPermission' => true];
 $path = clean_text($input['landingPath'] ?? '/', 250);
 $payload['landingPath'] = str_starts_with($path, '/') ? explode('?', $path)[0] : '/';
@@ -54,7 +54,7 @@ try {
     $file = $storage . '/lead-' . strtolower($id) . '.json';
     if (is_file($file)) {
         $existing = json_decode(file_get_contents($file), true);
-        if (($existing['fingerprint'] ?? '') !== $fingerprint) respond(409, ['message' => 'Os dados foram alterados. Recarregue a pÃ¡gina antes de reenviar.']);
+        if (($existing['fingerprint'] ?? '') !== $fingerprint) respond(409, ['message' => 'Os dados foram alterados. Recarregue a página antes de reenviar.']);
         respond(200, ['accepted' => true]);
     }
     $saltFile = $storage . '/.salt';
@@ -65,7 +65,7 @@ try {
     $dailyFile = $storage . '/daily-' . gmdate('Y-m-d');
     $count = is_file($rateFile) ? (int)file_get_contents($rateFile) : 0;
     $daily = is_file($dailyFile) ? (int)file_get_contents($dailyFile) : 0;
-    if ($count >= 10 || $daily >= 200) { header('Retry-After: 3600'); respond(429, ['message' => 'Limite temporÃ¡rio de solicitaÃ§Ãµes. Tente mais tarde ou fale pelo WhatsApp.']); }
+    if ($count >= 10 || $daily >= 200) { header('Retry-After: 3600'); respond(429, ['message' => 'Limite temporário de solicitações. Tente mais tarde ou fale pelo WhatsApp.']); }
     $record = ['id' => $id, 'createdAt' => gmdate('c'), 'source' => 'Site Poliniza', 'status' => 'awaiting_contact', 'crmDelivery' => 'not_connected', 'fingerprint' => $fingerprint, 'data' => $payload];
     if (file_put_contents($file, json_encode($record, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX) === false) throw new RuntimeException('write');
     chmod($file, 0600);
@@ -82,7 +82,7 @@ try {
         file_put_contents($gc, gmdate('c'));
     }
     flock($lock, LOCK_UN); fclose($lock);
-    $mailBody = "Nova solicitaÃ§Ã£o do site Poliniza\nProtocolo: {$id}\n\n";
+    $mailBody = "Nova solicitação do site Poliniza\nProtocolo: {$id}\n\n";
     foreach (['name'=>'Nome','company'=>'Empresa','phone'=>'WhatsApp','email'=>'E-mail','interest'=>'Interesse','message'=>'Mensagem'] as $key=>$label) $mailBody .= $label . ': ' . $payload[$key] . "\n";
     $sent = false;
     if (getenv('POLINIZA_DISABLE_MAIL') !== '1' && function_exists('mail')) {
@@ -93,5 +93,5 @@ try {
     respond(200, ['accepted' => true]);
 } catch (Throwable $error) {
     error_log('Poliniza form: could not persist request.');
-    respond(503, ['message' => 'NÃ£o foi possÃ­vel receber agora. Tente novamente ou fale pelo WhatsApp.']);
+    respond(503, ['message' => 'Não foi possível receber agora. Tente novamente ou fale pelo WhatsApp.']);
 }

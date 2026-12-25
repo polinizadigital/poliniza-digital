@@ -1,31 +1,31 @@
 # Publicar no Poliniza Insights
 
-A pÃ¡gina principal agora Ã© o portal de publicaÃ§Ãµes. A pÃ¡gina de venda Ã© /processo-comercial/. A logo original foi preservada, com identidade clara, marfim, verde escuro e dourado.
+A página principal agora é o portal de publicações. A página de venda é /processo-comercial/. A logo original foi preservada, com identidade clara, marfim, verde escuro e dourado.
 
-## PublicaÃ§Ã£o pelo painel
+## Publicação pelo painel
 
 1. Entrar em https://app.pagescms.org e abrir polinizadigital/poliniza-digital, branch main.
-2. Abrir Artigos do blog â†’ Novo artigo. Preencher tÃ­tulo, resumo, tema, autoria e data.
-3. Escolher o tipo: ConteÃºdo do blog abre o artigo; Chamada para a soluÃ§Ã£o leva diretamente Ã  landing de vendas pelos cartÃµes e destaque.
-4. Escrever o texto, incluindo contexto, orientaÃ§Ã£o prÃ¡tica e exemplos identificados como exemplos. Usar apenas resultados e depoimentos que possam ser comprovados.
-5. Escolher uma capa e preencher a descriÃ§Ã£o acessÃ­vel. Para carrossel, adicionar as imagens em ordem, cada uma com seu texto e descriÃ§Ã£o. Os links do Instagram nÃ£o importam as artes automaticamente.
-6. Para vÃ­deo, enviar MP4/WebM de atÃ© 25 MB, ou informar um link HTTPS do YouTube. Preencher ConteÃºdo do vÃ­deo em texto. Para arquivo, enviar tambÃ©m legendas VTT quando disponÃ­veis. NÃ£o hÃ¡ reproduÃ§Ã£o automÃ¡tica. O player externo sÃ³ Ã© carregado apÃ³s o clique.
-7. Ativar Destacar na primeira tela para escolher a publicaÃ§Ã£o de abertura. Preferir um Ãºnico destaque. Se houver vÃ¡rios, vence o mais recente entre eles. O restante aparece na lista por data.
-8. Para chamada comercial, preencher o texto do botÃ£o, por exemplo Quero organizar meu WhatsApp. O destino Ã© a pÃ¡gina do produto, sem preÃ§o pÃºblico.
-9. Revisar, desativar Manter como rascunho e salvar. Rascunhos no repositÃ³rio pÃºblico nÃ£o sÃ£o confidenciais. Datas futuras exigem nova geraÃ§Ã£o na data; nÃ£o hÃ¡ agendador automÃ¡tico de conteÃºdo.
+2. Abrir Artigos do blog → Novo artigo. Preencher título, resumo, tema, autoria e data.
+3. Escolher o tipo: Conteúdo do blog abre o artigo; Chamada para a solução leva diretamente à landing de vendas pelos cartões e destaque.
+4. Escrever o texto, incluindo contexto, orientação prática e exemplos identificados como exemplos. Usar apenas resultados e depoimentos que possam ser comprovados.
+5. Escolher uma capa e preencher a descrição acessível. Para carrossel, adicionar as imagens em ordem, cada uma com seu texto e descrição. Os links do Instagram não importam as artes automaticamente.
+6. Para vídeo, enviar MP4/WebM de até 25 MB, ou informar um link HTTPS do YouTube. Preencher Conteúdo do vídeo em texto. Para arquivo, enviar também legendas VTT quando disponíveis. Não há reprodução automática. O player externo só é carregado após o clique.
+7. Ativar Destacar na primeira tela para escolher a publicação de abertura. Preferir um único destaque. Se houver vários, vence o mais recente entre eles. O restante aparece na lista por data.
+8. Para chamada comercial, preencher o texto do botão, por exemplo Quero organizar meu WhatsApp. O destino é a página do produto, sem preço público.
+9. Revisar, desativar Manter como rascunho e salvar. Rascunhos no repositório público não são confidenciais. Datas futuras exigem nova geração na data; não há agendador automático de conteúdo.
 
-## Quando aparece no domÃ­nio
+## Quando aparece no domínio
 
-Salvar no painel atualiza o GitHub e inicia o fluxo Preparar site para Hostinger. O fluxo confere e gera a branch production. A mudanÃ§a sÃ³ chega ao domÃ­nio se a Hostinger estiver conectada a production com implantaÃ§Ã£o automÃ¡tica, ou apÃ³s enviar um novo pacote compilado. Um fluxo verde no GitHub sozinho nÃ£o comprova a implantaÃ§Ã£o na Hostinger.
+Salvar no painel atualiza o GitHub e inicia o fluxo Preparar site para Hostinger. O fluxo confere e gera a branch production. A mudança só chega ao domínio se a Hostinger estiver conectada a production com implantação automática, ou após enviar um novo pacote compilado. Um fluxo verde no GitHub sozinho não comprova a implantação na Hostinger.
 
-Se a conexÃ£o automÃ¡tica ainda nÃ£o estiver ativa, configure-a no painel da hospedagem e valide uma alteraÃ§Ã£o pequena do editor atÃ© o domÃ­nio. Nunca aponte a branch main para public_html: ela contÃ©m o projeto Astro, nÃ£o os arquivos prontos. A variÃ¡vel HOSTINGER_AUTO_PUBLISH=false pausa a atualizaÃ§Ã£o de production.
+Se a conexão automática ainda não estiver ativa, configure-a no painel da hospedagem e valide uma alteração pequena do editor até o domínio. Nunca aponte a branch main para public_html: ela contém o projeto Astro, não os arquivos prontos. A variável HOSTINGER_AUTO_PUBLISH=false pausa a atualização de production.
 
-Depois de implantar, limpe o cache da CDN. Os novos artigos entram automaticamente na lista; o destaque escolhido continua na primeira tela atÃ© ser trocado. O botÃ£o Regerar site pede uma nova geraÃ§Ã£o, sem escrever novos artigos sozinho.
+Depois de implantar, limpe o cache da CDN. Os novos artigos entram automaticamente na lista; o destaque escolhido continua na primeira tela até ser trocado. O botão Regerar site pede uma nova geração, sem escrever novos artigos sozinho.
 
-## ConteÃºdo e anÃºncios
+## Conteúdo e anúncios
 
-HÃ¡ quatro artigos editoriais e uma nova chamada comercial nesta entrega. A chamada comercial nÃ£o usa publicidade. O carregador AdSense Ã© restrito aos artigos editoriais; a identificaÃ§Ã£o da conta e ads.txt sÃ£o mantidos. A reprovaÃ§Ã£o anterior por conteÃºdo de baixo valor exige revisÃ£o editorial real. Esta alteraÃ§Ã£o nÃ£o garante aprovaÃ§Ã£o e nÃ£o solicita uma nova anÃ¡lise automaticamente.
+Há quatro artigos editoriais e uma nova chamada comercial nesta entrega. A chamada comercial não usa publicidade. O carregador AdSense é restrito aos artigos editoriais; a identificação da conta e ads.txt são mantidos. A reprovação anterior por conteúdo de baixo valor exige revisão editorial real. Esta alteração não garante aprovação e não solicita uma nova análise automaticamente.
 
-## FormulÃ¡rio
+## Formulário
 
-Os avisos estÃ£o direcionados a comercial@agenciapoliniza.com.br. Consulte FORMULARIO-HOSTINGER.md para testar o recebimento, acessar a fila privada e reconectar o CRM quando a VPS voltar.
+Os avisos estão direcionados a comercial@agenciapoliniza.com.br. Consulte FORMULARIO-HOSTINGER.md para testar o recebimento, acessar a fila privada e reconectar o CRM quando a VPS voltar.

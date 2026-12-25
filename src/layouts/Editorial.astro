@@ -3,7 +3,7 @@ import '../styles/global.css';
 import '../styles/editorial.css';
 import Arrow from '../components/Arrow.astro';
 import { adsenseClient, adsenseEnabled } from '../lib/adsense';
-const { title = 'Poliniza Insights â€” WhatsApp, CRM e vendas na prÃ¡tica', description = 'ConteÃºdo e soluÃ§Ãµes para organizar o WhatsApp, usar o CRM e acompanhar as vendas. ConheÃ§a o Processo Comercial Poliniza.', noindex = false, contentKind = 'page' } = Astro.props;
+const { title = 'Poliniza Insights — WhatsApp, CRM e vendas na prática', description = 'Conteúdo e soluções para organizar o WhatsApp, usar o CRM e acompanhar as vendas. Conheça o Processo Comercial Poliniza.', noindex = false, contentKind = 'page' } = Astro.props;
 const preview = import.meta.env.EDITORIAL_PREVIEW === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
@@ -24,19 +24,19 @@ const advertising = contentKind === 'editorial' && adsenseEnabled(Astro.site, no
     {advertising && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteÃºdo</a>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header wrap">
-      <a href="/" class="brand" aria-label="Poliniza Digital â€” publicaÃ§Ãµes"><img src="/assets/brand/poliniza-original.png" alt="Poliniza AgÃªncia Digital" width="860" height="357" /></a>
+      <a href="/" class="brand" aria-label="Poliniza Digital — publicações"><img src="/assets/brand/poliniza-original.png" alt="Poliniza Agência Digital" width="860" height="357" /></a>
       <button class="menu-toggle" aria-controls="navigation" aria-expanded="false"><span>Menu</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
       <nav id="navigation" aria-label="Principal">
-        <a href="/" aria-current={path === '/' || path.startsWith('/blog') ? 'page' : undefined}>PublicaÃ§Ãµes</a>
-        <a href="/processo-comercial/" aria-current={path === '/processo-comercial/' ? 'page' : undefined}>Nossa soluÃ§Ã£o</a>
+        <a href="/" aria-current={path === '/' || path.startsWith('/blog') ? 'page' : undefined}>Publicações</a>
+        <a href="/processo-comercial/" aria-current={path === '/processo-comercial/' ? 'page' : undefined}>Nossa solução</a>
         <a href="/processo-comercial/#metodo">Como funciona</a>
         <a class="button button-small" href="/processo-comercial/#conversar">Organizar minhas vendas <Arrow /></a>
       </nav>
     </header>
     <main id="conteudo"><slot /></main>
-    <footer class="editorial-footer"><div class="wrap footer-main"><a class="brand" href="/" aria-label="Poliniza Digital â€” inÃ­cio"><img src="/assets/brand/poliniza-original.png" alt="Poliniza AgÃªncia Digital" width="860" height="357" loading="lazy" /></a><p>O contato chegou.<br />DÃª continuidade Ã  venda.</p><a href="/processo-comercial/" class="text-link">ConheÃ§a a soluÃ§Ã£o <Arrow /></a></div><div class="wrap footer-bottom"><span>Â© {new Date().getFullYear()} Poliniza Digital</span><div><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="mailto:comercial@agenciapoliniza.com.br">Contato</a></div></div></footer>
+    <footer class="editorial-footer"><div class="wrap footer-main"><a class="brand" href="/" aria-label="Poliniza Digital — início"><img src="/assets/brand/poliniza-original.png" alt="Poliniza Agência Digital" width="860" height="357" loading="lazy" /></a><p>O contato chegou.<br />Dê continuidade à venda.</p><a href="/processo-comercial/" class="text-link">Conheça a solução <Arrow /></a></div><div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Poliniza Digital</span><div><a href="/privacidade/">Privacidade</a><a href="/termos/">Termos de uso</a><a href="mailto:comercial@agenciapoliniza.com.br">Contato</a></div></div></footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const nav = document.querySelector<HTMLElement>('#navigation');
