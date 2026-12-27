@@ -4,7 +4,7 @@ description: 'Um roteiro para olhar a passagem entre o primeiro contato e a conv
 category: 'Estratégia'
 author: 'Equipe Poliniza'
 date: 2026-12-14
-draft: false
+draft: true
 readingMinutes: 4
 ---
 

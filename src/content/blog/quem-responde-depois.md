@@ -4,7 +4,7 @@ description: 'Como ligar o conteúdo ao atendimento no WhatsApp e ao acompanhame
 category: 'Vendas'
 author: 'Equipe Poliniza'
 date: 2026-12-22
-draft: false
+draft: true
 ---
 
 Uma pessoa encontra sua empresa no Instagram, se interessa pelo que viu e chama no WhatsApp. A publicação cumpriu uma etapa: abriu uma conversa. Agora, quem recebe esse contato? Como entende o que a pessoa precisa? Quem acompanha a negociação depois da primeira resposta?

@@ -4,7 +4,7 @@ description: 'Como pensar em responsáveis, próximos passos e registros úteis 
 category: 'Vendas'
 author: 'Equipe Poliniza'
 date: 2026-12-14
-draft: false
+draft: true
 readingMinutes: 3
 ---
 

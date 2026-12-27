@@ -4,7 +4,7 @@ description: 'Uma forma de separar tarefas repetitivas das conversas que precisa
 category: 'Automação'
 author: 'Equipe Poliniza'
 date: 2026-12-14
-draft: false
+draft: true
 readingMinutes: 3
 ---
 

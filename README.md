@@ -1,28 +1,25 @@
-# Poliniza Digital — portal e produto
+# Poliniza — blog e Processo Comercial
 
-Revisão de 25/12/2026. Astro com páginas compiladas e um endpoint PHP para receber solicitações na Hostinger. Interface orientada pela skill Emil Kowalski, com a logo original, fotografia botânica, base marfim, verde escuro e dourado.
+Reformulação de 26/12/2026: interface comercial com base branca, carvão e âmbar. Blog como entrada, pronto para mídias do proprietário. Sem flores ou fotografias de abelhas na apresentação; logo original preservada. Direção de interação orientada pelas skills Emil Kowalski.
 
-## Estrutura atual
+## Rotas
 
-- `/`: portal Poliniza Insights, chamada comercial em destaque, publicações, busca e filtros.
-- `/processo-comercial/`: oferta sem preço público, entregas, método, aplicações em projetos, FAQ, WhatsApp e formulário.
-- `/blog/slug/`: artigos com texto, imagens, carrossel e vídeo opcionais.
-- `/contato/`: formulário separado, sem dependência do CRM.
-- `/privacidade/` e `/termos/`: informações legais e funcionamento dos dados.
-- `/api/solicitacao.php`: recebimento com fila privada e tentativa de aviso ao email comercial.
+- `/`: blog, busca e filtros; feed vazio até o proprietário publicar.
+- `/admin/`: entrada no Pages CMS, com autenticação GitHub externa e projeto poliniza-digital/main.
+- `/blog/slug/`: publicação com texto, fotos, carrossel e vídeo opcionais. A primeira arte do carrossel vira capa do cartão quando não há capa separada.
+- `/processo-comercial/`: produto, problema, explicação, aplicações confirmadas, entregas, método, FAQ e contato.
+- `/processo-comercial/#demonstracao`: simulação interativa WhatsApp → atendimento → CRM, com dados fictícios e sem conexão ao CRM.
+- `/processo-comercial/#simulador`: cálculo de cenário por contatos, conversão e ticket. Não é previsão, lucro ou ROI.
+- `/contato/`, `/privacidade/`, `/termos/`: atendimento e informações legais.
 
-Os endereços antigos /blog/, /solucoes/ e /metodo/ redirecionam para o portal ou a landing. Os artigos preservam seus endereços.
+Os cinco textos anteriores foram preservados como rascunhos, conforme a decisão de não preencher o blog nesta entrega. Datas futuras e rascunhos são excluídos em produção. O carregador AdSense será incluído em artigos editoriais publicados; publisher e ads.txt mantidos. Não há garantia de aprovação.
 
 ## Operação
 
-[PAINEL-EDITORIAL.md](PAINEL-EDITORIAL.md) explica fotos, carrosséis, vídeos, destaques e publicação pelo Pages CMS. [PUBLICACAO.md](PUBLICACAO.md) orienta a Hostinger. [FORMULARIO-HOSTINGER.md](FORMULARIO-HOSTINGER.md) explica a conferência dos contatos e emails. O CRM permanece desconectado enquanto sua VPS estiver fora do ar.
+Leia PAINEL-EDITORIAL.md para publicar e PUBLICACAO.md para instalar. Salvar no editor gera production no GitHub; a Hostinger precisa implantar essa branch para a atualização ser automática. A autenticação real é fornecida pelo Pages CMS/GitHub, sem senha armazenada no site.
 
-## Desenvolvimento e verificação
+Formulário separado da VPS do CRM: PHP recebe e grava fora de public_html, com tentativa de email para comercial@agenciapoliniza.com.br. Consulte FORMULARIO-HOSTINGER.md. Entrega real do email e permissões da hospedagem precisam de teste após instalar. Nenhuma integração CRM ativa é alegada.
 
-Node 24, `npm ci`, `npm run build`. A saída está em dist. `python scripts/check-static.py` confere links e recursos; `python scripts/check-adsense.py` confere identificação e carregamento publicitário. O formulário precisa de PHP; o servidor Astro não executa esse endpoint. Para testes locais, usar uma cópia isolada da API e email desativado. Nunca versionar registros de contato ou credenciais.
+## Desenvolvimento
 
-O GitHub Actions gera a branch production. Implantação na Hostinger é uma etapa separada, dependente da conexão configurada na conta. O painel de conteúdo já foi acessado pelo proprietário; a implantação automática até o domínio deve ser confirmada por uma publicação de teste.
-
-## Publicidade e provas
-
-O site teve reprovação no AdSense por conteúdo de baixo valor. A nova versão mantém o publisher e ads.txt, com o carregador apenas nos artigos editoriais. Ela não garante aprovação. Não há depoimentos inventados, resultados financeiros atribuídos a clientes ou preços públicos.
+Node 24, npm ci e npm run build. Saída dist. Validar com python scripts/check-static.py e python scripts/check-adsense.py. PHP é necessário para executar a API; o servidor Astro é apenas a prévia das páginas. Não versionar dados de contatos, senhas ou arquivos .env.

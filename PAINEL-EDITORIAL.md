@@ -1,31 +1,31 @@
-# Publicar no Poliniza Insights
+# Publicar no novo blog da Poliniza — 26/12/2026
 
-A página principal agora é o portal de publicações. A página de venda é /processo-comercial/. A logo original foi preservada, com identidade clara, marfim, verde escuro e dourado.
+O domínio principal apresenta o blog. A página do produto fica em /processo-comercial/. A navegação para a oferta continua disponível, sem transformar as publicações em links automáticos de venda.
 
-## Publicação pelo painel
+## Entrar
 
-1. Entrar em https://app.pagescms.org e abrir polinizadigital/poliniza-digital, branch main.
-2. Abrir Artigos do blog → Novo artigo. Preencher título, resumo, tema, autoria e data.
-3. Escolher o tipo: Conteúdo do blog abre o artigo; Chamada para a solução leva diretamente à landing de vendas pelos cartões e destaque.
-4. Escrever o texto, incluindo contexto, orientação prática e exemplos identificados como exemplos. Usar apenas resultados e depoimentos que possam ser comprovados.
-5. Escolher uma capa e preencher a descrição acessível. Para carrossel, adicionar as imagens em ordem, cada uma com seu texto e descrição. Os links do Instagram não importam as artes automaticamente.
-6. Para vídeo, enviar MP4/WebM de até 25 MB, ou informar um link HTTPS do YouTube. Preencher Conteúdo do vídeo em texto. Para arquivo, enviar também legendas VTT quando disponíveis. Não há reprodução automática. O player externo só é carregado após o clique.
-7. Ativar Destacar na primeira tela para escolher a publicação de abertura. Preferir um único destaque. Se houver vários, vence o mais recente entre eles. O restante aparece na lista por data.
-8. Para chamada comercial, preencher o texto do botão, por exemplo Quero organizar meu WhatsApp. O destino é a página do produto, sem preço público.
-9. Revisar, desativar Manter como rascunho e salvar. Rascunhos no repositório público não são confidenciais. Datas futuras exigem nova geração na data; não há agendador automático de conteúdo.
+No rodapé do site, clique **Área editorial**. A página /admin/ leva ao Pages CMS, com login pela sua conta GitHub autorizada. Abra **polinizadigital / poliniza-digital / main → Artigos do blog**. A página /admin/ é apenas uma porta de entrada: a autenticação e as permissões são feitas pelo Pages CMS/GitHub. Nenhuma senha foi criada ou exposta no site.
 
-## Quando aparece no domínio
+## Publicar suas fotos e carrosséis
 
-Salvar no painel atualiza o GitHub e inicia o fluxo Preparar site para Hostinger. O fluxo confere e gera a branch production. A mudança só chega ao domínio se a Hostinger estiver conectada a production com implantação automática, ou após enviar um novo pacote compilado. Um fluxo verde no GitHub sozinho não comprova a implantação na Hostinger.
+1. Clique Novo artigo, preencha título, resumo, tema, autoria e data.
+2. Envie as artes em **Imagens do carrossel**, na ordem correta. Preencha o texto e a descrição de cada imagem. Não é necessário recriar as fotos do Instagram.
+3. A primeira imagem será usada no cartão do blog se você não escolher uma capa separada. O feed apresenta a arte em 4:5; dentro do artigo, o carrossel permite deslizar, usar botões e navegar pelo teclado.
+4. Escreva o texto que acompanha as artes. O link do Instagram é opcional e não importa arquivos automaticamente.
+5. Para vídeo, use MP4/WebM de até 25 MB ou um link do YouTube. Preencha o conteúdo do vídeo em texto e envie legendas VTT quando disponíveis. O player externo só aparece após o clique.
+6. Ative Destacar na primeira tela para uma publicação de abertura. Prefira um único destaque.
+7. Revise, desative Manter como rascunho e salve. Rascunhos do repositório público não são confidenciais. Use hoje ou uma data passada; datas futuras exigem nova geração na data.
 
-Se a conexão automática ainda não estiver ativa, configure-a no painel da hospedagem e valide uma alteração pequena do editor até o domínio. Nunca aponte a branch main para public_html: ela contém o projeto Astro, não os arquivos prontos. A variável HOSTINGER_AUTO_PUBLISH=false pausa a atualização de production.
+O blog foi entregue sem publicações públicas, conforme solicitado por Dan. Os cinco textos anteriores foram preservados como rascunhos; podem ser revisados, substituídos ou usados depois. Nenhuma foto ou carrossel foi inventado para preencher o feed.
 
-Depois de implantar, limpe o cache da CDN. Os novos artigos entram automaticamente na lista; o destaque escolhido continua na primeira tela até ser trocado. O botão Regerar site pede uma nova geração, sem escrever novos artigos sozinho.
+## Chegar ao domínio
 
-## Conteúdo e anúncios
+Salvar no painel atualiza main e inicia o fluxo do GitHub, que gera production. A Hostinger precisa implantar production para refletir a publicação automaticamente. A conexão até o domínio ainda deve ser validada: um fluxo verde no GitHub sozinho não confirma a atualização da hospedagem. Se usar ZIP manual, será necessário gerar e enviar outro pacote para cada atualização.
 
-Há quatro artigos editoriais e uma nova chamada comercial nesta entrega. A chamada comercial não usa publicidade. O carregador AdSense é restrito aos artigos editoriais; a identificação da conta e ads.txt são mantidos. A reprovação anterior por conteúdo de baixo valor exige revisão editorial real. Esta alteração não garante aprovação e não solicita uma nova análise automaticamente.
+Nunca implante main diretamente em public_html. Ela contém o projeto Astro. O botão Regerar site pede novo build, sem criar conteúdo.
 
-## Formulário
+## Anúncios e formulário
 
-Os avisos estão direcionados a comercial@agenciapoliniza.com.br. Consulte FORMULARIO-HOSTINGER.md para testar o recebimento, acessar a fila privada e reconectar o CRM quando a VPS voltar.
+Publisher e ads.txt do AdSense preservados. O carregador será incluído nos artigos editoriais efetivamente publicados, fora de rascunhos e prévias. Não há anúncio na landing, na página de login ou no feed vazio. O blog vazio não resolve a reprovação anterior por conteúdo de baixo valor: publicar conteúdo original e útil antes de pedir nova análise.
+
+Formulário independente do CRM mantido, com fila privada e avisos para comercial@agenciapoliniza.com.br. Consulte FORMULARIO-HOSTINGER.md e teste a entrega real de emails na hospedagem.

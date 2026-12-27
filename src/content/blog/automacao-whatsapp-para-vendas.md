@@ -4,9 +4,9 @@ description: 'Pare de depender da memória para dar retorno. Organize o atendime
 category: 'Automação'
 author: 'Equipe Poliniza'
 date: 2026-12-25
-draft: false
+draft: true
 kind: 'oferta'
-featured: true
+featured: false
 ctaLabel: 'Quero organizar meu WhatsApp'
 ---
 

@@ -1,10 +1,10 @@
-# Publicação na Hostinger — versão 25/12/2026
+# Publicação na Hostinger — versão 26/12/2026
 
-1. Baixe o novo ZIP identificado como portal-blog-landing, e faça backup dos arquivos atuais da hospedagem.
+1. Baixe o novo ZIP identificado como comercial-interativo, e faça backup dos arquivos atuais da hospedagem.
 2. Abra Gerenciador de arquivos → public_html do domínio polinizadigital.com.br.
 3. Envie e extraia o ZIP na raiz de public_html. Autorize a substituição dos arquivos do site. index.html, assets, _astro e api devem ficar diretamente em public_html.
 4. Use PHP 8.3 ou superior disponível na conta. Não são necessários npm ou Node na hospedagem: as páginas já estão compiladas.
-5. No painel Desempenho → CDN, clique Limpar cache. Abra o domínio sem parâmetros. A entrada agora mostra Poliniza Insights com a chamada de WhatsApp; o botão abre /processo-comercial/.
+5. No painel Desempenho → CDN, clique Limpar cache. Abra o domínio sem parâmetros. A entrada mostra o blog vazio, pronto para você publicar. O menu Processo Comercial abre a página do produto; Demonstração abre a simulação. A Área editorial fica no rodapé.
 6. Confira no celular, abra um artigo, teste os links do WhatsApp e envie uma solicitação própria identificada como teste.
 7. Siga FORMULARIO-HOSTINGER.md para verificar a fila privada e a chegada do aviso em comercial@agenciapoliniza.com.br. Somente depois dessa conferência considere o recebimento por email validado.
 
